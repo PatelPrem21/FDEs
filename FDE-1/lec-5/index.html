@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Streaming test</title>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: 40px auto">
+  <h2>Streaming test</h2>
+  <input id="question" size="50" placeholder="Type a message">
+  <button id="send">Send</button>
+  <p id="reply" style="white-space: pre-wrap"></p>
+
+  <script>
+    const reply = document.getElementById("reply");
+
+    document.getElementById("send").onclick = async () => {
+      reply.textContent = "";
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          session_id: "prem",
+          text: document.getElementById("question").value,
+        }),
+      });
+
+      if (!response.ok) {
+        reply.textContent = "Error " + response.status;
+        return;
+      }
+
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+
+        buffer += value;
+        const events = buffer.split("\n\n");   // a blank line ends each event
+        buffer = events.pop();                 // keep an unfinished one for later
+
+        for (const event of events) {
+          const data = JSON.parse(event.slice(6));   // remove "data: "
+          reply.textContent += data.text;            // the typing effect
+        }
+      }
+    };
+  </script>
+</body>
+</html>

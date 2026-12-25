@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prem's Assistant</title>
+  <meta name="description" content="A streaming AI chat app built with FastAPI and Claude.">
+  <meta property="og:title" content="Prem's Assistant">
+  <meta property="og:description" content="A streaming AI chat app built with FastAPI and Claude.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&display=swap">
+  <style>
+    :root {
+      --page: #dfeae8;
+      --reply: #ffffff;
+      --peacock: #0b4f55;
+      --ink: #12302f;
+      --quiet: #4a6664;
+      --marigold: #f5a800;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--ink);
+      font: 17px/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+    }
+
+    button, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+
+    /* Top bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+    .name { font-size: 20px; font-weight: 700; }
+    #new-chat {
+      padding: 8px 16px;
+      border: 1.5px solid var(--peacock);
+      border-radius: 10px;
+      background: none;
+      color: var(--peacock);
+      font-weight: 500;
+    }
+    #new-chat:hover { background: var(--peacock); color: white; }
+
+    /* The marigold cursor: next to the name, and at the end of a reply being typed */
+    .name::after, .typing::after {
+      content: "";
+      display: inline-block;
+      width: 0.45em;
+      height: 1em;
+      margin-left: 4px;
+      background: var(--marigold);
+      vertical-align: -0.12em;
+    }
+    .typing::after { animation: blink 1s steps(2) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+
+    /* Conversation */
+    main { flex: 1; overflow-y: auto; }
+    .column { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    #messages { display: flex; flex-direction: column; gap: 14px; padding-block: 24px; }
+
+    .bubble {
+      max-width: 85%;
+      padding: 12px 18px;
+      border-radius: 20px;
+      white-space: pre-wrap;        /* keeps the line breaks in a reply */
+      overflow-wrap: anywhere;
+    }
+    .user {
+      align-self: flex-end;
+      background: var(--peacock);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+    .assistant {
+      align-self: flex-start;
+      background: var(--reply);
+      border-bottom-left-radius: 4px;
+    }
+    .error { align-self: flex-start; color: #9b2412; font-weight: 500; }
+
+    /* First screen */
+    #welcome { padding-top: 14vh; }
+    #welcome h1 {
+      margin: 0 0 28px;
+      font-size: clamp(36px, 7vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .starter {
+      display: block;
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: var(--peacock);
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: var(--marigold);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    .starter:hover { text-decoration-thickness: 4px; }
+
+    /* Message box */
+    form { width: 100%; }
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin: 8px 0;
+      padding: 8px;
+      background: white;
+      border: 2px solid var(--peacock);
+      border-radius: 18px;
+    }
+    #question {
+      flex: 1;
+      min-width: 0;
+      max-height: 180px;
+      padding: 8px 10px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      scrollbar-width: none;        /* long text still scrolls */
+      background: none;
+    }
+    #question::placeholder { color: var(--quiet); }
+    .composer:focus-within { box-shadow: 0 0 0 3px var(--marigold); }
+    #send {
+      padding: 8px 20px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--marigold);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    #send:disabled { background: var(--page); color: var(--quiet); cursor: default; }
+
+    .note { margin: 0 0 16px; font-size: 14px; color: var(--quiet); text-align: center; }
+
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .typing::after { animation: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name">Prem's Assistant</div>
+    <button id="new-chat" type="button">New chat</button>
+  </header>
+
+  <main id="scroller">
+    <div class="column">
+      <section id="welcome">
+        <h1>Ask me anything.</h1>
+        <button class="starter" type="button">Explain how an API works, like I'm new to coding</button>
+        <button class="starter" type="button">Help me plan a relaxed weekend in Dublin</button>
+        <button class="starter" type="button">Write a polite email asking for a deadline extension</button>
+      </section>
+      <div id="messages" role="log"></div>
+    </div>
+  </main>
+
+  <form id="form" class="column">
+    <div class="composer">
+      <textarea id="question" rows="1" maxlength="500" placeholder="Type a message" aria-label="Message"></textarea>
+      <button id="send" disabled>Send</button>
+    </div>
+    <p class="note">AI can make mistakes. Please don't share private information.</p>
+  </form>
+
+  <script>
+    const scroller = document.getElementById("scroller");
+    const welcome = document.getElementById("welcome");
+    const messages = document.getElementById("messages");
+    const form = document.getElementById("form");
+    const question = document.getElementById("question");
+    const sendButton = document.getElementById("send");
+
+    let sessionId = crypto.randomUUID();   // a new id means a new history on the server
+    let currentRequest = null;             // the reply being received, or null
+
+    // ---------- Small helpers ----------
+
+    function addMessage(className, text) {
+      const element = document.createElement("div");
+      element.className = className;
+      element.textContent = text;          // textContent never runs HTML, so it is safe
+      messages.append(element);
+      scroller.scrollTop = scroller.scrollHeight;
+      return element;
+    }
+
+    function updateComposer() {
+      sendButton.disabled = currentRequest !== null || question.value.trim() === "";
+      question.style.height = "auto";      // grow the box to fit the text
+      question.style.height = question.scrollHeight + "px";
+    }
+
+    // ---------- Typing effect ----------
+    // Claude sends a few words at a time. We keep them in "waiting"
+    // and show a few letters every 16 ms, so it looks typed.
+
+    function startTyping(bubble) {
+      let waiting = "";
+      let ended = false;
+      let tellFinished;
+      const finished = new Promise(resolve => tellFinished = resolve);
+
+      const timer = setInterval(() => {
+        const atBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 60;
+
+        const count = Math.ceil(waiting.length / 40);   // go faster when more is waiting
+        bubble.textContent += waiting.slice(0, count);
+        waiting = waiting.slice(count);
+
+        if (atBottom) scroller.scrollTop = scroller.scrollHeight;
+
+        if (ended && waiting === "") {
+          clearInterval(timer);
+          bubble.classList.remove("typing");
+          tellFinished();
+        }
+      }, 16);
+
+      return {
+        add(text) { waiting += text; },
+        end() { ended = true; return finished; },
+      };
+    }
+
+    // ---------- Send a message and read the streamed reply ----------
+
+    async function sendMessage(text) {
+      const request = new AbortController();   // lets "New chat" stop this reply
+      currentRequest = request;
+      welcome.hidden = true;
+      question.value = "";
+      updateComposer();
+
+      addMessage("bubble user", text);
+      const bubble = addMessage("bubble assistant typing", "");
+      const typing = startTyping(bubble);
+      let problem = "";
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({session_id: sessionId, text: text}),
+          signal: request.signal,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));   // {} if it is not JSON
+          problem = typeof data.detail === "string"               // such as "You have used your 20 messages"
+            ? data.detail
+            : "The server returned error " + response.status + ". Please try again later.";
+        } else {
+          const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+          let buffer = "";
+
+          while (true) {
+            const {value, done} = await reader.read();
+            if (done) break;
+
+            buffer += value;
+            const events = buffer.split("\n\n");   // a blank line ends each event
+            buffer = events.pop();                 // keep an unfinished one for later
+
+            for (const event of events) {
+              const data = JSON.parse(event.slice(6));   // remove "data: "
+              if (data.error) problem = data.error;
+              else typing.add(data.text);
+            }
+          }
+        }
+      } catch (error) {
+        problem = "The connection to the server was lost. Check your internet, then send your message again.";
+      }
+
+      await typing.end();
+      if (request.signal.aborted) return;      // "New chat" already cleared the page
+
+      if (bubble.textContent === "") bubble.remove();
+      if (problem) {
+        addMessage("error", problem);
+        if (question.value === "") question.value = text;   // so it is easy to try again
+      }
+      currentRequest = null;
+      updateComposer();
+    }
+
+    // ---------- Buttons and keys ----------
+
+    form.onsubmit = (event) => {
+      event.preventDefault();                  // stop the browser reloading the page
+      const text = question.value.trim();
+      if (text && !currentRequest) sendMessage(text);
+    };
+
+    question.oninput = updateComposer;
+
+    question.onkeydown = (event) => {          // Enter sends, Shift+Enter adds a line
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    };
+
+    for (const starter of document.querySelectorAll(".starter")) {
+      starter.onclick = () => sendMessage(starter.textContent);
+    }
+
+    document.getElementById("new-chat").onclick = () => {
+      if (currentRequest) currentRequest.abort();
+      currentRequest = null;
+      sessionId = crypto.randomUUID();
+      messages.replaceChildren();
+      welcome.hidden = false;
+      question.value = "";
+      updateComposer();
+      question.focus();
+    };
+
+    question.focus();
+  </script>
+</body>
+</html>

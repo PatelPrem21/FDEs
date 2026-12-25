@@ -1,0 +1,11 @@
+[project]
+name = "prems-assistant"
+version = "0.1.0"
+description = "A chat web page that streams replies from Claude"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.25.0",
+    "fastapi[standard]>=0.168.4",
+    "python-dotenv>=1.2.4",
+]
