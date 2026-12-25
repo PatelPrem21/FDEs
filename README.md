@@ -1,18 +1,25 @@
 # FDEs
 
-This repo holds my Forward Deployed Engineer learning and projects.
+This repo holds my Forward Deployed Engineer learning and projects. I am following the [Coder Army FDE course](https://github.com/adityatandon15/Forward-Deployed-Engineer-Full-Course) and building it in Python with FastAPI and Claude.
 
-## Projects
+## FDE-1
 
-- **ticket-summarizer**: a customer support chatbot API for a food ordering app called Tomato. It uses FastAPI and Claude, and keeps a separate chat history for each session.
+| Folder | What it covers |
+| --- | --- |
+| [lec-1](FDE-1/lec-1) | What an FDE does, and AI basics (notes) |
+| [lec-2](FDE-1/lec-2) | How large language models work (notes) |
+| [lec-3](FDE-1/lec-3) | Calling Claude from Postman, then from a FastAPI app |
+| [lec-4](FDE-1/lec-4) | A customer support chatbot with memory |
+| [lec-5](FDE-1/lec-5) | Streaming replies |
+| [prems-assistant](FDE-1/prems-assistant) | A chat web page that brings lectures 3 to 5 together |
 
-### Run ticket-summarizer
+## Run a project
 
 You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 
-1. Go to the project folder: `cd ticket-summarizer`
-2. Create a file named `.env` with this line: `ANTHROPIC_API_KEY=your-key-here`
+1. Create one file named `.env` in this main folder, with this line: `ANTHROPIC_API_KEY=your-key-here`. Every project uses this same file, and Git ignores it.
+2. Go to a project folder, for example: `cd FDE-1/prems-assistant`
 3. Start the app: `uv run fastapi dev main.py`
-4. Open http://127.0.0.1:8000/docs and try `POST /api/chat` with a `session_id` and a `text`.
+4. Open http://127.0.0.1:8000
 
-Chat histories are kept in memory, so they are cleared when the app stops or restarts.
+Lectures 3 and 4 have no web page, so use http://127.0.0.1:8000/docs or Postman for those.
