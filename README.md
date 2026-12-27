@@ -11,7 +11,8 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [lec-3](FDE-1/lec-3) | Calling Claude from Postman, then from a FastAPI app |
 | [lec-4](FDE-1/lec-4) | A customer support chatbot with memory |
 | [lec-5](FDE-1/lec-5) | Streaming replies |
-| [prems-assistant](FDE-1/prems-assistant) | A chat web page that brings lectures 3 to 5 together |
+| [lec-6](FDE-1/lec-6) | An AI agent with tools: calculator, live weather and currency |
+| [prems-assistant](FDE-1/prems-assistant) | A chat web page that brings lectures 3 to 6 together |
 
 ## Run a project
 

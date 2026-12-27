@@ -91,6 +91,8 @@
     }
     .error { align-self: flex-start; color: #9b2412; font-weight: 500; }
 
+    .tool { align-self: flex-start; color: var(--quiet); font-size: 15px; }
+
     /* First screen */
     #welcome { padding-top: 14vh; }
     #welcome h1 {
@@ -165,6 +167,7 @@
       <section id="welcome">
         <h1>Ask me anything.</h1>
         <button class="starter" type="button">Explain how an API works, like I'm new to coding</button>
+        <button class="starter" type="button">What's the weather in Dublin, and what is 100 euros in rupees?</button>
         <button class="starter" type="button">Help me plan a relaxed weekend in Dublin</button>
         <button class="starter" type="button">Write a polite email asking for a deadline extension</button>
       </section>
@@ -190,6 +193,13 @@
 
     let sessionId = crypto.randomUUID();   // a new id means a new history on the server
     let currentRequest = null;             // the reply being received, or null
+
+    // What the page shows when Claude uses a tool
+    const TOOL_LABELS = {
+      calculator: "Used the calculator",
+      get_weather: "Checked the live weather",
+      convert_currency: "Checked the exchange rate",
+    };
 
     // ---------- Small helpers ----------
 
@@ -236,6 +246,7 @@
 
       return {
         add(text) { waiting += text; },
+        clear() { waiting = ""; bubble.textContent = ""; },
         end() { ended = true; return finished; },
       };
     }
@@ -282,6 +293,10 @@
             for (const event of events) {
               const data = JSON.parse(event.slice(6));   // remove "data: "
               if (data.error) problem = data.error;
+              else if (data.tool) {
+                typing.clear();                          // remove "Let me check that"
+                bubble.before(addMessage("tool", TOOL_LABELS[data.tool] || data.tool));
+              }
               else typing.add(data.text);
             }
           }
