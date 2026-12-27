@@ -13,6 +13,7 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [lec-5](FDE-1/lec-5) | Streaming replies |
 | [lec-6](FDE-1/lec-6) | An AI agent with tools: calculator, live weather and currency |
 | [prems-assistant](FDE-1/prems-assistant) | A chat web page that brings lectures 3 to 6 together |
+| [website_builder](FDE-1/website_builder) | An AI agent that writes websites from a description, in the terminal |
 
 ## Run a project
 
