@@ -2,6 +2,7 @@
   {
     "title": "Interstellar",
     "year": 2014,
+    "industry": "Hollywood",
     "description": "A group of astronauts travel through a wormhole searching for a new home for humanity. An epic, emotional space adventure about time, black holes and a father's love for his daughter.",
     "wikipedia": "Interstellar (film)",
     "poster": "posters/interstellar.jpg"
@@ -9,6 +10,7 @@
   {
     "title": "Gravity",
     "year": 2013,
+    "industry": "Hollywood",
     "description": "An astronaut stranded in space struggles to survive and return safely to Earth. A tense, lonely space thriller about survival and not giving up.",
     "wikipedia": "Gravity (2013 film)",
     "poster": "posters/gravity.jpg"
@@ -16,6 +18,7 @@
   {
     "title": "The Martian",
     "year": 2015,
+    "industry": "Hollywood",
     "description": "An astronaut stranded on Mars uses science and ingenuity to survive until rescue. A clever, funny and hopeful space survival story.",
     "wikipedia": "The Martian (film)",
     "poster": "posters/the-martian.jpg"
@@ -23,6 +26,7 @@
   {
     "title": "Titanic",
     "year": 1997,
+    "industry": "Hollywood",
     "description": "Two passengers from different social classes fall in love aboard a doomed ocean liner. A sweeping, tragic love story that will make you cry.",
     "wikipedia": "Titanic (1997 film)",
     "poster": "posters/titanic.jpg"
@@ -30,6 +34,7 @@
   {
     "title": "John Wick",
     "year": 2014,
+    "industry": "Hollywood",
     "description": "A retired assassin returns to the criminal underworld seeking revenge after a personal loss. A stylish, non-stop action thriller full of gunfights.",
     "wikipedia": "John Wick (film)",
     "poster": "posters/john-wick.jpg"
@@ -37,6 +42,7 @@
   {
     "title": "The Dark Knight",
     "year": 2008,
+    "industry": "Hollywood",
     "description": "A masked vigilante battles a criminal mastermind who spreads chaos throughout Gotham City. A dark, intense superhero crime thriller.",
     "wikipedia": "The Dark Knight",
     "poster": "posters/the-dark-knight.jpg"
@@ -44,6 +50,7 @@
   {
     "title": "Shutter Island",
     "year": 2010,
+    "industry": "Hollywood",
     "description": "A detective investigates the disappearance of a patient from an isolated psychiatric hospital and begins questioning reality. A creepy, mind-bending psychological mystery with a big twist.",
     "wikipedia": "Shutter Island (film)",
     "poster": "posters/shutter-island.jpg"
@@ -51,6 +58,7 @@
   {
     "title": "Finding Nemo",
     "year": 2003,
+    "industry": "Hollywood",
     "description": "A cautious father crosses the ocean searching for his missing son. A funny, colourful and heartwarming animated family adventure.",
     "wikipedia": "Finding Nemo",
     "poster": "posters/finding-nemo.jpg"
@@ -58,6 +66,7 @@
   {
     "title": "The Pursuit of Happyness",
     "year": 2006,
+    "industry": "Hollywood",
     "description": "A struggling father faces poverty and homelessness while trying to build a better future for himself and his young son. An emotional, inspiring true story about hard work and never giving up.",
     "wikipedia": "The Pursuit of Happyness",
     "poster": "posters/the-pursuit-of-happyness.jpg"
@@ -65,6 +74,7 @@
   {
     "title": "Toy Story",
     "year": 1995,
+    "industry": "Hollywood",
     "description": "A group of toys come alive and struggle with friendship, jealousy, identity and being replaced. A funny, warm animated family comedy.",
     "wikipedia": "Toy Story",
     "poster": "posters/toy-story.jpg"
@@ -72,6 +82,7 @@
   {
     "title": "Inception",
     "year": 2010,
+    "industry": "Hollywood",
     "description": "A skilled thief enters people's dreams to steal secrets and is given a mission to plant an idea inside a target's mind. A mind-bending science fiction heist where it is hard to tell dreams from reality.",
     "wikipedia": "Inception",
     "poster": "posters/inception.jpg"
@@ -79,6 +90,7 @@
   {
     "title": "The Shawshank Redemption",
     "year": 1994,
+    "industry": "Hollywood",
     "description": "A wrongly convicted banker forms a lasting friendship and searches for hope while serving a long prison sentence. A moving, uplifting prison drama about hope.",
     "wikipedia": "The Shawshank Redemption",
     "poster": "posters/the-shawshank-redemption.jpg"
@@ -86,6 +98,7 @@
   {
     "title": "Forrest Gump",
     "year": 1994,
+    "industry": "Hollywood",
     "description": "A kind-hearted man experiences decades of American history while remaining devoted to the woman he has loved since childhood. A sweet, funny and emotional life story.",
     "wikipedia": "Forrest Gump",
     "poster": "posters/forrest-gump.jpg"
@@ -93,6 +106,7 @@
   {
     "title": "The Matrix",
     "year": 1999,
+    "industry": "Hollywood",
     "description": "A hacker discovers that reality is a simulated world and joins a rebellion against the machines controlling humanity. A mind-bending science fiction action film that questions what is real.",
     "wikipedia": "The Matrix",
     "poster": "posters/the-matrix.jpg"
@@ -100,6 +114,7 @@
   {
     "title": "Gladiator",
     "year": 2000,
+    "industry": "Hollywood",
     "description": "A betrayed Roman general becomes a gladiator and fights his way toward revenge against the emperor who destroyed his family. An epic historical action drama about honour and revenge.",
     "wikipedia": "Gladiator (2000 film)",
     "poster": "posters/gladiator.jpg"
@@ -107,6 +122,7 @@
   {
     "title": "Avengers: Endgame",
     "year": 2019,
+    "industry": "Hollywood",
     "description": "The surviving heroes reunite for a final mission to reverse a devastating loss and restore the people who disappeared. A huge, emotional superhero adventure with a giant final battle.",
     "wikipedia": "Avengers: Endgame",
     "poster": "posters/avengers-endgame.jpg"
@@ -114,6 +130,7 @@
   {
     "title": "Jurassic Park",
     "year": 1993,
+    "industry": "Hollywood",
     "description": "Scientists and visitors become trapped in a dinosaur theme park after its security systems fail. A thrilling, scary adventure with dinosaurs on the loose.",
     "wikipedia": "Jurassic Park (film)",
     "poster": "posters/jurassic-park.jpg"
@@ -121,6 +138,7 @@
   {
     "title": "The Godfather",
     "year": 1972,
+    "industry": "Hollywood",
     "description": "The reluctant son of a powerful crime family is drawn into the family's violent world and gradually takes control. A slow, powerful gangster drama about family, loyalty and power.",
     "wikipedia": "The Godfather",
     "poster": "posters/the-godfather.jpg"
@@ -128,6 +146,7 @@
   {
     "title": "Fight Club",
     "year": 1999,
+    "industry": "Hollywood",
     "description": "A disillusioned office worker and a charismatic stranger create an underground fight club that grows into something dangerous. A dark, violent and mind-bending film about identity with a shocking twist.",
     "wikipedia": "Fight Club",
     "poster": "posters/fight-club.jpg"
@@ -135,6 +154,7 @@
   {
     "title": "La La Land",
     "year": 2016,
+    "industry": "Hollywood",
     "description": "An aspiring actress and a jazz musician fall in love while pursuing ambitious creative careers in Los Angeles. A dreamy, bittersweet romantic musical about love and ambition.",
     "wikipedia": "La La Land",
     "poster": "posters/la-la-land.jpg"
@@ -142,6 +162,7 @@
   {
     "title": "3 Idiots",
     "year": 2009,
+    "industry": "Bollywood",
     "description": "Three engineering students navigate academic pressure, friendship and expectations while questioning a rigid education system. A hilarious and emotional comedy about college life and following your passion.",
     "wikipedia": "3 Idiots",
     "poster": "posters/3-idiots.jpg"
@@ -149,6 +170,7 @@
   {
     "title": "Dangal",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "A former wrestler trains his daughters to become competitive wrestlers while challenging social expectations in rural India. An inspiring true sports drama about a father and his daughters.",
     "wikipedia": "Dangal (2016 film)",
     "poster": "posters/dangal.jpg"
@@ -156,6 +178,7 @@
   {
     "title": "Zindagi Na Milegi Dobara",
     "year": 2011,
+    "industry": "Bollywood",
     "description": "Three friends take a road trip across Spain that forces them to confront fear, relationships and how they want to live. A fun, feel-good travel film about friendship, adventure and living in the moment.",
     "wikipedia": "Zindagi Na Milegi Dobara",
     "poster": "posters/zindagi-na-milegi-dobara.jpg"
@@ -163,6 +186,7 @@
   {
     "title": "Taare Zameen Par",
     "year": 2007,
+    "industry": "Bollywood",
     "description": "A misunderstood child struggling with dyslexia finds confidence after a compassionate teacher recognizes his creativity. A gentle, tearful drama about childhood, school and kindness.",
     "wikipedia": "Taare Zameen Par",
     "poster": "posters/taare-zameen-par.jpg"
@@ -170,6 +194,7 @@
   {
     "title": "Lagaan",
     "year": 2001,
+    "industry": "Bollywood",
     "description": "Villagers under colonial rule challenge British officers to a cricket match in hopes of escaping a crushing agricultural tax. An epic, uplifting sports drama about teamwork and courage in a village.",
     "wikipedia": "Lagaan",
     "poster": "posters/lagaan.jpg"
@@ -177,6 +202,7 @@
   {
     "title": "Dilwale Dulhania Le Jayenge",
     "year": 1995,
+    "industry": "Bollywood",
     "description": "Two young Indians living abroad fall in love, but family tradition and an arranged marriage stand between them. A classic feel-good Bollywood romance with songs and family drama.",
     "wikipedia": "Dilwale Dulhania Le Jayenge",
     "poster": "posters/dilwale-dulhania-le-jayenge.jpg"
@@ -184,6 +210,7 @@
   {
     "title": "Gully Boy",
     "year": 2019,
+    "industry": "Bollywood",
     "description": "A young man from a poor Mumbai neighborhood uses hip-hop and street rap to pursue a life beyond poverty and social limitations. An energetic, inspiring music drama about chasing a dream.",
     "wikipedia": "Gully Boy",
     "poster": "posters/gully-boy.jpg"
@@ -191,6 +218,7 @@
   {
     "title": "Queen",
     "year": 2014,
+    "industry": "Bollywood",
     "description": "After being abandoned before her wedding, a sheltered young woman travels alone on her planned honeymoon and discovers independence. A funny, feel-good story about self-discovery and confidence after heartbreak.",
     "wikipedia": "Queen (2013 film)",
     "poster": "posters/queen.jpg"
@@ -198,6 +226,7 @@
   {
     "title": "Bajrangi Bhaijaan",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "A kind-hearted Indian man crosses borders and overcomes political obstacles to reunite a lost mute Pakistani girl with her family. A heartwarming, tearful adventure about kindness between India and Pakistan.",
     "wikipedia": "Bajrangi Bhaijaan",
     "poster": "posters/bajrangi-bhaijaan.jpg"
@@ -205,6 +234,7 @@
   {
     "title": "Andhadhun",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A pianist pretending to be blind becomes trapped in a dangerous web of murder, deception and unpredictable consequences. A darkly funny crime thriller full of twists.",
     "wikipedia": "Andhadhun",
     "poster": "posters/andhadhun.jpg"
@@ -212,6 +242,7 @@
   {
     "title": "Sholay",
     "year": 1975,
+    "industry": "Bollywood",
     "description": "A retired policeman hires two small-time crooks to capture a ruthless bandit who terrorises a village. A classic action adventure about friendship, revenge and sacrifice.",
     "wikipedia": "Sholay",
     "poster": "posters/sholay.jpg"
@@ -219,6 +250,7 @@
   {
     "title": "Deewaar",
     "year": 1975,
+    "industry": "Bollywood",
     "description": "Two brothers who grew up poor in Mumbai end up on opposite sides of the law, one a smuggler and the other a policeman. An intense family crime drama.",
     "wikipedia": "Deewaar",
     "poster": "posters/deewaar.jpg"
@@ -226,6 +258,7 @@
   {
     "title": "Anand",
     "year": 1971,
+    "industry": "Bollywood",
     "description": "A cheerful man with a terminal illness spreads joy to everyone he meets, including his serious doctor. A gentle, tearful drama about friendship and enjoying life.",
     "wikipedia": "Anand (1971 film)",
     "poster": "posters/anand.jpg"
@@ -233,6 +266,7 @@
   {
     "title": "Mughal-e-Azam",
     "year": 1960,
+    "industry": "Bollywood",
     "description": "A Mughal prince falls in love with a court dancer and goes to war with his own father, the emperor. A grand, tragic historical romance.",
     "wikipedia": "Mughal-e-Azam",
     "poster": "posters/mughal-e-azam.jpg"
@@ -240,6 +274,7 @@
   {
     "title": "Mother India",
     "year": 1957,
+    "industry": "Bollywood",
     "description": "A poor village woman raises her sons alone while fighting hunger and a cruel moneylender. A powerful drama about sacrifice and dignity.",
     "wikipedia": "Mother India",
     "poster": "posters/mother-india.jpg"
@@ -247,6 +282,7 @@
   {
     "title": "Golmaal",
     "year": 1979,
+    "industry": "Bollywood",
     "description": "A young man invents a twin brother to keep his job with a strict boss who hates moustaches. A classic, light-hearted comedy of lies and confusion.",
     "wikipedia": "Gol Maal",
     "poster": "posters/golmaal.jpg"
@@ -254,6 +290,7 @@
   {
     "title": "Jaane Bhi Do Yaaro",
     "year": 1983,
+    "industry": "Bollywood",
     "description": "Two struggling photographers accidentally uncover a murder and corruption among rich builders. A crazy dark comedy that makes fun of a rotten system.",
     "wikipedia": "Jaane Bhi Do Yaaro",
     "poster": "posters/jaane-bhi-do-yaaro.jpg"
@@ -261,6 +298,7 @@
   {
     "title": "Mr. India",
     "year": 1987,
+    "industry": "Bollywood",
     "description": "A kind man who looks after orphans finds a device that makes him invisible and uses it against an evil villain. A fun superhero adventure for the family.",
     "wikipedia": "Mr. India (1987 film)",
     "poster": "posters/mr-india.jpg"
@@ -268,6 +306,7 @@
   {
     "title": "Andaz Apna Apna",
     "year": 1994,
+    "industry": "Bollywood",
     "description": "Two lazy dreamers compete to marry a rich heiress and get mixed up with crooks and lookalikes. A silly, laugh-out-loud comedy.",
     "wikipedia": "Andaz Apna Apna",
     "poster": "posters/andaz-apna-apna.jpg"
@@ -275,6 +314,7 @@
   {
     "title": "Hum Aapke Hain Koun..!",
     "year": 1994,
+    "industry": "Bollywood",
     "description": "Two young people fall in love during family wedding celebrations until a tragedy tests them. A warm, musical family romance full of songs.",
     "wikipedia": "Hum Aapke Hain Koun..!",
     "poster": "posters/hum-aapke-hain-koun.jpg"
@@ -282,6 +322,7 @@
   {
     "title": "Kuch Kuch Hota Hai",
     "year": 1998,
+    "industry": "Bollywood",
     "description": "A little girl tries to reunite her widowed father with his best friend from college, who once loved him. An emotional, colourful romance about friendship and second chances.",
     "wikipedia": "Kuch Kuch Hota Hai",
     "poster": "posters/kuch-kuch-hota-hai.jpg"
@@ -289,6 +330,7 @@
   {
     "title": "Dil Se..",
     "year": 1998,
+    "industry": "Bollywood",
     "description": "A radio journalist falls for a mysterious woman who is hiding a dangerous mission. A dark, intense love story with politics and terrorism.",
     "wikipedia": "Dil Se..",
     "poster": "posters/dil-se.jpg"
@@ -296,6 +338,7 @@
   {
     "title": "Satya",
     "year": 1998,
+    "industry": "Bollywood",
     "description": "A newcomer to Mumbai is pulled into the city's underworld and becomes a gangster. A raw, violent and realistic crime drama.",
     "wikipedia": "Satya (1998 film)",
     "poster": "posters/satya.jpg"
@@ -303,6 +346,7 @@
   {
     "title": "Hera Pheri",
     "year": 2000,
+    "industry": "Bollywood",
     "description": "Three broke men receive a kidnapper's phone call by mistake and plan to get rich from it. A hilarious comedy of greed and confusion.",
     "wikipedia": "Hera Pheri (2000 film)",
     "poster": "posters/hera-pheri.jpg"
@@ -310,6 +354,7 @@
   {
     "title": "Dil Chahta Hai",
     "year": 2001,
+    "industry": "Bollywood",
     "description": "Three best friends from college grow apart and find love as they become adults. A cool, funny and honest film about friendship and growing up.",
     "wikipedia": "Dil Chahta Hai",
     "poster": "posters/dil-chahta-hai.jpg"
@@ -317,6 +362,7 @@
   {
     "title": "Kabhi Khushi Kabhie Gham",
     "year": 2001,
+    "industry": "Bollywood",
     "description": "A rich family is torn apart when the elder son marries a woman his father does not accept. A big, tearful family drama with songs and grand emotions.",
     "wikipedia": "Kabhi Khushi Kabhie Gham...",
     "poster": "posters/kabhi-khushi-kabhie-gham.jpg"
@@ -324,6 +370,7 @@
   {
     "title": "Devdas",
     "year": 2002,
+    "industry": "Bollywood",
     "description": "A wealthy man who is kept from marrying his childhood love destroys himself with alcohol. A beautiful, tragic romance about heartbreak.",
     "wikipedia": "Devdas (2002 Hindi film)",
     "poster": "posters/devdas.jpg"
@@ -331,6 +378,7 @@
   {
     "title": "Munna Bhai M.B.B.S.",
     "year": 2003,
+    "industry": "Bollywood",
     "description": "A lovable gangster pretends to be a medical student to please his father and heals patients with hugs and kindness. A funny, feel-good comedy with heart.",
     "wikipedia": "Munna Bhai M.B.B.S.",
     "poster": "posters/munna-bhai-m-b-b-s.jpg"
@@ -338,6 +386,7 @@
   {
     "title": "Kal Ho Naa Ho",
     "year": 2003,
+    "industry": "Bollywood",
     "description": "A cheerful man brings happiness to a troubled family in New York while hiding that he is dying. A romantic comedy that turns into a real tearjerker.",
     "wikipedia": "Kal Ho Naa Ho",
     "poster": "posters/kal-ho-naa-ho.jpg"
@@ -345,6 +394,7 @@
   {
     "title": "Koi... Mil Gaya",
     "year": 2003,
+    "industry": "Bollywood",
     "description": "A young man with a developmental disability befriends a friendly alien who gives him special abilities. A sweet science fiction family film.",
     "wikipedia": "Koi... Mil Gaya",
     "poster": "posters/koi-mil-gaya.jpg"
@@ -352,6 +402,7 @@
   {
     "title": "Swades",
     "year": 2004,
+    "industry": "Bollywood",
     "description": "A NASA scientist returns to India to find his childhood nanny and decides to help her village. A thoughtful, moving drama about home and giving back.",
     "wikipedia": "Swades",
     "poster": "posters/swades.jpg"
@@ -359,6 +410,7 @@
   {
     "title": "Main Hoon Na",
     "year": 2004,
+    "industry": "Bollywood",
     "description": "An army officer goes undercover as a college student to protect a general's daughter and find his half-brother. A fun mix of action, comedy, romance and songs.",
     "wikipedia": "Main Hoon Na",
     "poster": "posters/main-hoon-na.jpg"
@@ -366,6 +418,7 @@
   {
     "title": "Veer-Zaara",
     "year": 2004,
+    "industry": "Bollywood",
     "description": "An Indian air force pilot and a Pakistani woman fall in love but are kept apart for decades. An emotional cross-border romance about patience and sacrifice.",
     "wikipedia": "Veer-Zaara",
     "poster": "posters/veer-zaara.jpg"
@@ -373,6 +426,7 @@
   {
     "title": "Black",
     "year": 2005,
+    "industry": "Bollywood",
     "description": "A determined teacher helps a deaf and blind girl understand the world, and later she helps him. A serious, deeply moving drama about learning.",
     "wikipedia": "Black (2005 film)",
     "poster": "posters/black.jpg"
@@ -380,6 +434,7 @@
   {
     "title": "Rang De Basanti",
     "year": 2006,
+    "industry": "Bollywood",
     "description": "Carefree Delhi students acting in a film about freedom fighters are pushed to stand up against corruption. A powerful, patriotic drama about friendship and youth.",
     "wikipedia": "Rang De Basanti",
     "poster": "posters/rang-de-basanti.jpg"
@@ -387,6 +442,7 @@
   {
     "title": "Lage Raho Munna Bhai",
     "year": 2006,
+    "industry": "Bollywood",
     "description": "A gangster starts seeing the spirit of Mahatma Gandhi and solves problems with truth and non-violence. A funny, heartwarming comedy with a message.",
     "wikipedia": "Lage Raho Munna Bhai",
     "poster": "posters/lage-raho-munna-bhai.jpg"
@@ -394,6 +450,7 @@
   {
     "title": "Omkara",
     "year": 2006,
+    "industry": "Bollywood",
     "description": "A political gang leader is tricked into doubting his wife's loyalty. A dark, violent tragedy about jealousy, based on Shakespeare's Othello.",
     "wikipedia": "Omkara (2006 film)",
     "poster": "posters/omkara.jpg"
@@ -401,6 +458,7 @@
   {
     "title": "Chak De! India",
     "year": 2007,
+    "industry": "Bollywood",
     "description": "A disgraced hockey captain coaches the Indian women's team and teaches them to play together. An inspiring sports drama about teamwork and proving people wrong.",
     "wikipedia": "Chak De! India",
     "poster": "posters/chak-de-india.jpg"
@@ -408,6 +466,7 @@
   {
     "title": "Jab We Met",
     "year": 2007,
+    "industry": "Bollywood",
     "description": "A heartbroken businessman meets a talkative, cheerful girl on a train and his life changes. A light, charming romantic comedy and road trip.",
     "wikipedia": "Jab We Met",
     "poster": "posters/jab-we-met.jpg"
@@ -415,6 +474,7 @@
   {
     "title": "Om Shanti Om",
     "year": 2007,
+    "industry": "Bollywood",
     "description": "A junior film artist who loved a star is murdered and reborn to take revenge. A colourful, funny Bollywood musical about reincarnation.",
     "wikipedia": "Om Shanti Om",
     "poster": "posters/om-shanti-om.jpg"
@@ -422,6 +482,7 @@
   {
     "title": "Bhool Bhulaiyaa",
     "year": 2007,
+    "industry": "Bollywood",
     "description": "A psychiatrist investigates strange, ghostly events in an old palace said to be haunted. A spooky psychological horror comedy.",
     "wikipedia": "Bhool Bhulaiyaa",
     "poster": "posters/bhool-bhulaiyaa.jpg"
@@ -429,6 +490,7 @@
   {
     "title": "Jodhaa Akbar",
     "year": 2008,
+    "industry": "Bollywood",
     "description": "A Mughal emperor and a Rajput princess marry for politics and slowly fall in love. A grand historical romance with palaces and battles.",
     "wikipedia": "Jodhaa Akbar",
     "poster": "posters/jodhaa-akbar.jpg"
@@ -436,6 +498,7 @@
   {
     "title": "A Wednesday!",
     "year": 2008,
+    "industry": "Bollywood",
     "description": "An unknown man calls the police and claims he has planted bombs across Mumbai. A short, gripping thriller about terrorism and an ordinary man's anger.",
     "wikipedia": "A Wednesday!",
     "poster": "posters/a-wednesday.jpg"
@@ -443,6 +506,7 @@
   {
     "title": "Rock On!!",
     "year": 2008,
+    "industry": "Bollywood",
     "description": "Four friends reunite years later to bring their broken rock band back to life. A warm music drama about friendship and unfinished dreams.",
     "wikipedia": "Rock On!!",
     "poster": "posters/rock-on.jpg"
@@ -450,6 +514,7 @@
   {
     "title": "Dev.D",
     "year": 2009,
+    "industry": "Bollywood",
     "description": "A spoiled young man drowns his heartbreak in drugs and alcohol in modern Delhi. A bold, dark and stylish story about addiction and love.",
     "wikipedia": "Dev.D",
     "poster": "posters/dev-d.jpg"
@@ -457,6 +522,7 @@
   {
     "title": "Wake Up Sid",
     "year": 2009,
+    "industry": "Bollywood",
     "description": "A lazy, rich college graduate learns to be responsible with help from an independent woman writer. A calm, feel-good coming-of-age story in Mumbai.",
     "wikipedia": "Wake Up Sid",
     "poster": "posters/wake-up-sid.jpg"
@@ -464,6 +530,7 @@
   {
     "title": "Udaan",
     "year": 2010,
+    "industry": "Bollywood",
     "description": "A teenager expelled from boarding school returns to his harsh father and dreams of becoming a writer. A quiet, honest drama about freedom and growing up.",
     "wikipedia": "Udaan (2010 film)",
     "poster": "posters/udaan.jpg"
@@ -471,6 +538,7 @@
   {
     "title": "Band Baaja Baaraat",
     "year": 2010,
+    "industry": "Bollywood",
     "description": "Two friends start a wedding planning business in Delhi and promise not to fall in love. A lively, funny romantic comedy.",
     "wikipedia": "Band Baaja Baaraat",
     "poster": "posters/band-baaja-baaraat.jpg"
@@ -478,6 +546,7 @@
   {
     "title": "Once Upon a Time in Mumbaai",
     "year": 2010,
+    "industry": "Bollywood",
     "description": "A respected smuggler in 1970s Mumbai is challenged by his ruthless young follower. A stylish gangster drama about power and betrayal.",
     "wikipedia": "Once Upon a Time in Mumbaai",
     "poster": "posters/once-upon-a-time-in-mumbaai.jpg"
@@ -485,6 +554,7 @@
   {
     "title": "Rockstar",
     "year": 2011,
+    "industry": "Bollywood",
     "description": "A simple college boy who believes great music comes from pain finds both fame and heartbreak. An intense, sad musical romance.",
     "wikipedia": "Rockstar (2011 film)",
     "poster": "posters/rockstar.jpg"
@@ -492,6 +562,7 @@
   {
     "title": "Barfi!",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "A cheerful deaf and mute man forms a deep bond with an autistic woman while an old love returns. A sweet, funny and touching romance.",
     "wikipedia": "Barfi!",
     "poster": "posters/barfi.jpg"
@@ -499,6 +570,7 @@
   {
     "title": "Kahaani",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "A pregnant woman arrives in Kolkata to search for her missing husband and finds dangerous secrets. A suspenseful mystery thriller with a clever twist.",
     "wikipedia": "Kahaani",
     "poster": "posters/kahaani.jpg"
@@ -506,6 +578,7 @@
   {
     "title": "Gangs of Wasseypur",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "Three generations of a family fight a coal mafia boss in a long and bloody feud. A brutal, darkly funny gangster epic about revenge.",
     "wikipedia": "Gangs of Wasseypur",
     "poster": "posters/gangs-of-wasseypur.jpg"
@@ -513,6 +586,7 @@
   {
     "title": "English Vinglish",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "A housewife teased by her family for her poor English secretly joins a language class in New York. A gentle, feel-good story about self-respect.",
     "wikipedia": "English Vinglish",
     "poster": "posters/english-vinglish.jpg"
@@ -520,6 +594,7 @@
   {
     "title": "Paan Singh Tomar",
     "year": 2010,
+    "industry": "Bollywood",
     "description": "A soldier and champion runner becomes a feared bandit after the system fails him. A gripping true story about sport and injustice.",
     "wikipedia": "Paan Singh Tomar (film)",
     "poster": "posters/paan-singh-tomar.jpg"
@@ -527,6 +602,7 @@
   {
     "title": "OMG: Oh My God!",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "A shopkeeper who does not believe in God takes God to court after an earthquake destroys his shop. A funny, clever comedy about religion.",
     "wikipedia": "OMG – Oh My God!",
     "poster": "posters/omg-oh-my-god.jpg"
@@ -534,6 +610,7 @@
   {
     "title": "Vicky Donor",
     "year": 2012,
+    "industry": "Bollywood",
     "description": "A jobless young man in Delhi becomes a sperm donor and hides it from his wife. A fresh, funny romantic comedy.",
     "wikipedia": "Vicky Donor",
     "poster": "posters/vicky-donor.jpg"
@@ -541,6 +618,7 @@
   {
     "title": "Yeh Jawaani Hai Deewani",
     "year": 2013,
+    "industry": "Bollywood",
     "description": "A shy student and a free-spirited traveller meet on a mountain trip and again years later at a wedding. A fun, romantic film about friends, travel and love.",
     "wikipedia": "Yeh Jawaani Hai Deewani",
     "poster": "posters/yeh-jawaani-hai-deewani.jpg"
@@ -548,6 +626,7 @@
   {
     "title": "Bhaag Milkha Bhaag",
     "year": 2013,
+    "industry": "Bollywood",
     "description": "A boy who lost his family in the Partition of India grows up to be a champion runner. An inspiring true sports drama about overcoming pain.",
     "wikipedia": "Bhaag Milkha Bhaag",
     "poster": "posters/bhaag-milkha-bhaag.jpg"
@@ -555,6 +634,7 @@
   {
     "title": "The Lunchbox",
     "year": 2013,
+    "industry": "Bollywood",
     "description": "A wrongly delivered lunchbox starts an exchange of letters between a lonely wife and an older office worker. A quiet, tender romance about loneliness.",
     "wikipedia": "The Lunchbox",
     "poster": "posters/the-lunchbox.jpg"
@@ -562,6 +642,7 @@
   {
     "title": "Raanjhanaa",
     "year": 2013,
+    "industry": "Bollywood",
     "description": "A man in Varanasi loves a woman who does not love him back, with terrible results. An intense, tragic story of one-sided love.",
     "wikipedia": "Raanjhanaa",
     "poster": "posters/raanjhanaa.jpg"
@@ -569,6 +650,7 @@
   {
     "title": "Highway",
     "year": 2014,
+    "industry": "Bollywood",
     "description": "A rich young woman is kidnapped and strangely finds freedom while travelling with her captor. An emotional road journey about healing from trauma.",
     "wikipedia": "Highway (2014 Hindi film)",
     "poster": "posters/highway.jpg"
@@ -576,6 +658,7 @@
   {
     "title": "Haider",
     "year": 2014,
+    "industry": "Bollywood",
     "description": "A student returns to troubled Kashmir to find his missing father and learns of betrayal in his family. A dark political tragedy of revenge based on Hamlet.",
     "wikipedia": "Haider (film)",
     "poster": "posters/haider.jpg"
@@ -583,6 +666,7 @@
   {
     "title": "PK",
     "year": 2014,
+    "industry": "Bollywood",
     "description": "A stranded alien on Earth asks innocent questions about religion while searching for his lost device. A funny, thoughtful science fiction comedy.",
     "wikipedia": "PK (film)",
     "poster": "posters/pk.jpg"
@@ -590,6 +674,7 @@
   {
     "title": "Drishyam",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "A cable operator uses what he learned from films to protect his family from a murder investigation. A tense, clever crime thriller with a great twist.",
     "wikipedia": "Drishyam (2015 film)",
     "poster": "posters/drishyam.jpg"
@@ -597,6 +682,7 @@
   {
     "title": "Piku",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "A daughter, her fussy ageing father and a taxi owner take a road trip from Delhi to Kolkata. A warm, funny slice-of-life film about family.",
     "wikipedia": "Piku",
     "poster": "posters/piku.jpg"
@@ -604,6 +690,7 @@
   {
     "title": "Masaan",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "In Varanasi, a young woman facing shame and a boy from a low caste both deal with loss. A quiet, sad and beautiful drama about grief and moving on.",
     "wikipedia": "Masaan",
     "poster": "posters/masaan.jpg"
@@ -611,6 +698,7 @@
   {
     "title": "Tamasha",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "A man who is free and playful on holiday is trapped in a boring office life at home. A romantic drama about finding your true self.",
     "wikipedia": "Tamasha (2015 film)",
     "poster": "posters/tamasha.jpg"
@@ -618,6 +706,7 @@
   {
     "title": "Bajirao Mastani",
     "year": 2015,
+    "industry": "Bollywood",
     "description": "A married Maratha general falls in love with a warrior princess and his family refuses to accept her. A grand, tragic historical romance with war.",
     "wikipedia": "Bajirao Mastani",
     "poster": "posters/bajirao-mastani.jpg"
@@ -625,6 +714,7 @@
   {
     "title": "Airlift",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "A businessman helps evacuate thousands of Indians trapped in Kuwait during the Iraqi invasion. A tense, patriotic rescue drama based on true events.",
     "wikipedia": "Airlift (film)",
     "poster": "posters/airlift.jpg"
@@ -632,6 +722,7 @@
   {
     "title": "Neerja",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "A brave flight attendant protects passengers when terrorists hijack her plane. A tense, heartbreaking true story of courage.",
     "wikipedia": "Neerja",
     "poster": "posters/neerja.jpg"
@@ -639,6 +730,7 @@
   {
     "title": "Kapoor & Sons",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "Two brothers return home to their ill grandfather and family secrets come out. A funny and emotional drama about an imperfect family.",
     "wikipedia": "Kapoor & Sons",
     "poster": "posters/kapoor-sons.jpg"
@@ -646,6 +738,7 @@
   {
     "title": "Pink",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "Three young women are accused of a crime after resisting harassment, and a retired lawyer defends them. A serious courtroom drama about consent.",
     "wikipedia": "Pink (2016 film)",
     "poster": "posters/pink.jpg"
@@ -653,6 +746,7 @@
   {
     "title": "Dear Zindagi",
     "year": 2016,
+    "industry": "Bollywood",
     "description": "A young filmmaker who cannot sleep or trust people talks to an unusual therapist in Goa. A calm, comforting film about mental health and healing.",
     "wikipedia": "Dear Zindagi",
     "poster": "posters/dear-zindagi.jpg"
@@ -660,6 +754,7 @@
   {
     "title": "Newton",
     "year": 2017,
+    "industry": "Bollywood",
     "description": "An honest clerk tries to run a fair election in a jungle controlled by rebels. A dry, clever political comedy about democracy.",
     "wikipedia": "Newton (film)",
     "poster": "posters/newton.jpg"
@@ -667,6 +762,7 @@
   {
     "title": "Tumbbad",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A greedy man searches for a cursed treasure guarded by a monster in a decaying village. A frightening, atmospheric horror fantasy about greed.",
     "wikipedia": "Tumbbad",
     "poster": "posters/tumbbad.jpg"
@@ -674,6 +770,7 @@
   {
     "title": "Stree",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A small town is haunted by a female ghost who takes men away at night during a festival. A spooky and very funny horror comedy.",
     "wikipedia": "Stree (2018 film)",
     "poster": "posters/stree.jpg"
@@ -681,6 +778,7 @@
   {
     "title": "Badhaai Ho",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A grown man is embarrassed when his middle-aged mother becomes pregnant. A sweet, hilarious family comedy.",
     "wikipedia": "Badhaai Ho",
     "poster": "posters/badhaai-ho.jpg"
@@ -688,6 +786,7 @@
   {
     "title": "Raazi",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A young Indian woman marries into a Pakistani military family to work as a spy before the 1971 war. A tense, emotional spy thriller.",
     "wikipedia": "Raazi",
     "poster": "posters/raazi.jpg"
@@ -695,6 +794,7 @@
   {
     "title": "Padmaavat",
     "year": 2018,
+    "industry": "Bollywood",
     "description": "A cruel sultan becomes obsessed with a beautiful queen and attacks her kingdom. A grand, tragic historical drama with war and royal palaces.",
     "wikipedia": "Padmaavat",
     "poster": "posters/padmaavat.jpg"
@@ -702,6 +802,7 @@
   {
     "title": "Uri: The Surgical Strike",
     "year": 2019,
+    "industry": "Bollywood",
     "description": "An army major leads a secret mission after a deadly attack on Indian soldiers. A patriotic, action-packed military film.",
     "wikipedia": "Uri: The Surgical Strike",
     "poster": "posters/uri-the-surgical-strike.jpg"
@@ -709,6 +810,7 @@
   {
     "title": "Chhichhore",
     "year": 2019,
+    "industry": "Bollywood",
     "description": "A divorced couple and their old hostel friends tell funny college stories to give hope to their son in hospital. A funny, emotional film about failure and friendship.",
     "wikipedia": "Chhichhore",
     "poster": "posters/chhichhore.jpg"
@@ -716,6 +818,7 @@
   {
     "title": "Article 15",
     "year": 2019,
+    "industry": "Bollywood",
     "description": "A city policeman in a village investigates missing girls and faces caste discrimination. A dark, serious crime drama about injustice.",
     "wikipedia": "Article 15 (film)",
     "poster": "posters/article-15.jpg"
@@ -723,6 +826,7 @@
   {
     "title": "Shershaah",
     "year": 2021,
+    "industry": "Bollywood",
     "description": "The true story of army captain Vikram Batra, who gave his life in the Kargil War, and the woman who loved him. A patriotic war film with a sad romance.",
     "wikipedia": "Shershaah",
     "poster": "posters/shershaah.jpg"
@@ -730,6 +834,7 @@
   {
     "title": "83",
     "year": 2021,
+    "industry": "Bollywood",
     "description": "The Indian cricket team that nobody believed in wins the 1983 World Cup. A joyful, inspiring true sports drama.",
     "wikipedia": "83 (film)",
     "poster": "posters/83.jpg"
@@ -737,6 +842,7 @@
   {
     "title": "Gangubai Kathiawadi",
     "year": 2022,
+    "industry": "Bollywood",
     "description": "A girl sold into a brothel rises to become a powerful leader who fights for the women there. A strong, dramatic story of a woman's courage.",
     "wikipedia": "Gangubai Kathiawadi",
     "poster": "posters/gangubai-kathiawadi.jpg"
@@ -744,6 +850,7 @@
   {
     "title": "Drishyam 2",
     "year": 2022,
+    "industry": "Bollywood",
     "description": "Seven years later, the police reopen the case and a father must protect his family's secret again. A smart, suspenseful crime thriller with a surprise ending.",
     "wikipedia": "Drishyam 2 (2022 film)",
     "poster": "posters/drishyam-2.jpg"
@@ -751,6 +858,7 @@
   {
     "title": "12th Fail",
     "year": 2023,
+    "industry": "Bollywood",
     "description": "A poor village boy who failed his exams studies day and night to become a police officer. An inspiring, emotional true story about hard work and honesty.",
     "wikipedia": "12th Fail",
     "poster": "posters/12th-fail.jpg"
@@ -758,6 +866,7 @@
   {
     "title": "Jawan",
     "year": 2023,
+    "industry": "Bollywood",
     "description": "A mysterious man hijacks a metro train with a team of women to expose corruption. A big, stylish action thriller with a father and son story.",
     "wikipedia": "Jawan (film)",
     "poster": "posters/jawan.jpg"
@@ -765,6 +874,7 @@
   {
     "title": "Pathaan",
     "year": 2023,
+    "industry": "Bollywood",
     "description": "An exiled Indian spy returns to stop a former agent from releasing a deadly virus. A fast, glamorous spy action film.",
     "wikipedia": "Pathaan (film)",
     "poster": "posters/pathaan.jpg"
@@ -772,6 +882,7 @@
   {
     "title": "Laapataa Ladies",
     "year": 2023,
+    "industry": "Bollywood",
     "description": "Two veiled brides are accidentally swapped on a train in rural India. A gentle, funny and hopeful comedy about women finding their own way.",
     "wikipedia": "Laapataa Ladies",
     "poster": "posters/laapataa-ladies.jpg"
