@@ -37,6 +37,18 @@ You can skip step 1. Movies without a poster show a coloured tile with the title
 
 Add `&limit=5` to the last two to get a different number of recommendations, from 1 to 10.
 
+## What this project teaches
+
+**Embeddings compare meaning, not words.** "lost in space" finds Interstellar, although its description never says "lost". The model gives texts with a similar meaning similar numbers.
+
+**Cosine similarity measures how close two meanings are.** It looks at the angle between two lists of numbers: 1 means the same direction, and 0 means nothing in common. Scores are best for comparing movies with each other. Even a poor match can score about 0.5 with this model.
+
+**Embeddings are not enough on their own.** Only the descriptions are embedded, so searching "bhaag milkha bhaag" first gave three other movies. The server now checks the names with ordinary text matching before it uses embeddings.
+
+**Better data gives better results.** The first descriptions only told the story, and "something that messes with my mind" found Toy Story. After each one also said how the film feels, it found Shutter Island.
+
+**Do the slow work once.** The movie embeddings are made when the server starts, and then reused. A click on a movie doesn't use the model at all.
+
 ## Add a movie
 
 1. Copy an entry in `movies.json` and change its details. `wikipedia` is the exact title of the film's Wikipedia page.
@@ -47,7 +59,7 @@ Add `&limit=5` to the last two to get a different number of recommendations, fro
 
 `uv run pytest`
 
-The tests are in the `tests` folder. They need the model, so start the app once first.
+The tests are in the `tests` folder. They use the model, so the first run downloads it if you don't have it yet.
 
 ## Limits
 
