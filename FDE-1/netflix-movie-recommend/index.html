@@ -74,6 +74,18 @@
     #examples button:hover { color: white; }
     #error { color: #ff9a9a; }
 
+    /* All / Bollywood / Hollywood */
+    #filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    #filters button {
+      padding: 7px 16px;
+      border: 1px solid #77747c;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+    }
+    #filters button:hover { border-color: white; }
+    #filters button[aria-pressed="true"] { border-color: white; background: white; color: var(--page); }
+
     /* Cards */
     .cards { display: grid; gap: 32px 18px; }
     #matches { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); }
@@ -157,6 +169,11 @@
 
     <h2>All movies</h2>
     <p class="hint">Click a movie to see 3 like it.</p>
+    <div id="filters" role="group" aria-label="Filter the movie list">
+      <button type="button" aria-pressed="true">All</button>
+      <button type="button" aria-pressed="false">Bollywood</button>
+      <button type="button" aria-pressed="false">Hollywood</button>
+    </div>
     <div id="movies" class="cards"></div>
   </main>
 
@@ -296,9 +313,24 @@
       });
     }
 
-    // When the page opens: show every movie
+    // Clicking a filter shows only the movies from that industry
+    let allMovies = [];
+    const filterButtons = document.querySelectorAll("#filters button");
+    for (const button of filterButtons) {
+      button.addEventListener("click", () => {
+        for (const other of filterButtons) other.setAttribute("aria-pressed", other === button);
+        const choice = button.textContent;
+        const shown = allMovies.filter((movie) => choice === "All" || movie.industry === choice);
+        document.getElementById("movies").replaceChildren(...shown.map(makeCard));
+      });
+    }
+
+    // When the page opens: get every movie, then "click" All to show them
     getJson("/movies")
-      .then((movies) => document.getElementById("movies").append(...movies.map(makeCard)))
+      .then((movies) => {
+        allMovies = movies;
+        filterButtons[0].click();
+      })
       .catch(() => showError("Couldn't load the movies. Check that the server is running, then refresh."));
   </script>
 </body>
