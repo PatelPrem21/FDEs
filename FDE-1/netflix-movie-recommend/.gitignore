@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+.venv/
+
+# The embedding model (64 MB, downloaded once)
+model_cache/
+
+# Film posters (copyrighted, so not shared; get_posters.py downloads them)
+posters/

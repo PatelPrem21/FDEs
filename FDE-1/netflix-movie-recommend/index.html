@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Mood</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --page: #121214;
+      --field: #242428;
+      --text: #f6f4f1;
+      --quiet: #b0adb3;
+      --red: #e0202b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px clamp(20px, 5vw, 64px) 64px;
+      background: var(--page);
+      color: var(--text);
+      font: 17px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .name { color: var(--red); font-size: 22px; font-weight: 800; }
+    h1 {
+      margin: 9vh 0 24px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    h2 { margin: 56px 0 18px; font-size: 24px; scroll-margin-top: 20px; }
+    h2:focus, #chosen:focus, #error:focus { outline: none; }
+    .hint { margin: -12px 0 20px; color: var(--quiet); }
+
+    /* Search */
+    form { display: flex; gap: 10px; max-width: 720px; }
+    #mood {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 18px;
+      border: 1px solid #77747c;
+      border-radius: 6px;
+      background: var(--field);
+    }
+    #mood::placeholder { color: var(--quiet); }
+    #find {
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #examples { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
+    #examples button {
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: var(--quiet);
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    #examples button:hover { color: white; }
+    #error { color: #ff9a9a; }
+
+    /* Cards */
+    .cards { display: grid; gap: 32px 18px; }
+    #matches { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); }
+    #movies { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+
+    .card {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      vertical-align: top;
+      align-self: start;
+      cursor: pointer;
+    }
+    .poster {
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      padding: 14px;
+      border-radius: 6px;
+      background: hsl(var(--hue) 55% 27%);   /* each movie gets its own --hue */
+      font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+    /* The picture covers the coloured tile. No picture: the tile and title show instead */
+    .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card:hover .poster { outline: 3px solid white; outline-offset: 3px; }
+
+    .title { display: block; margin-top: 12px; font-weight: 700; line-height: 1.3; }
+    .details, .description { display: block; margin-top: 4px; color: var(--quiet); font-size: 15px; }
+
+    /* The movie you clicked: poster on the left, details on the right */
+    #chosen { display: flex; gap: 28px; margin-top: 56px; scroll-margin-top: 20px; }
+    #chosen .poster { flex: 0 0 200px; }
+    #chosen h2 { margin: 0; font-size: 34px; line-height: 1.15; }
+    #chosen p { max-width: 60ch; margin: 10px 0 0; }
+    #chosen .year { color: var(--quiet); }
+
+    @media (max-width: 520px) {
+      #chosen { gap: 16px; }
+      #chosen .poster { flex-basis: 120px; align-self: start; }
+      #chosen h2 { font-size: 24px; }
+      form { flex-direction: column; }
+      .cards { gap: 24px 12px; }
+      #matches, #movies { grid-template-columns: 1fr 1fr; }
+      .poster { padding: 10px; font-size: 20px; }
+      #matches .title { font-size: 15px; }
+      #matches .description { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="name">Movie Mood</div>
+
+  <main>
+    <h1>What are you in the mood for?</h1>
+    <form id="form">
+      <input id="mood" maxlength="200" placeholder="A mood, a story or a movie name" aria-label="Mood or movie name" autocomplete="off" required>
+      <button id="find">Find movies</button>
+    </form>
+    <div id="examples">
+      <button type="button">lost in space</button>
+      <button type="button">a love story that makes me cry</button>
+      <button type="button">a mind-bending story about what is real</button>
+    </div>
+    <p id="error" role="alert" tabindex="-1" hidden></p>
+
+    <section id="results" hidden>
+      <div id="chosen" tabindex="-1" hidden></div>
+      <h2 id="results-title" tabindex="-1"></h2>
+      <p id="results-hint" class="hint"></p>
+      <div id="matches" class="cards"></div>
+    </section>
+
+    <h2>All movies</h2>
+    <p class="hint">Click a movie to see 3 like it.</p>
+    <div id="movies" class="cards"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("form");
+    const mood = document.getElementById("mood");
+    const results = document.getElementById("results");
+    const chosen = document.getElementById("chosen");
+    const resultsHint = document.getElementById("results-hint");
+    const resultsTitle = document.getElementById("results-title");
+    const error = document.getElementById("error");
+
+    // Turn a title into a colour, so a movie has the same colour everywhere
+    function getHue(title) {
+      let total = 0;
+      for (const letter of title) total = total * 31 + letter.charCodeAt(0);
+      return total % 360;
+    }
+
+    // Make a small piece of text for a card
+    function makeText(className, text) {
+      const element = document.createElement("span");
+      element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    // The poster: a coloured tile with the title, and the picture on top of it
+    function makePoster(movie) {
+      const poster = makeText("poster", movie.title);
+      poster.style.setProperty("--hue", getHue(movie.title));
+      const picture = document.createElement("img");
+      picture.loading = "lazy";            // only load a picture when it is about to be seen
+      picture.alt = "";
+      picture.onerror = () => picture.remove();
+      picture.src = movie.poster;
+      poster.append(picture);
+      return poster;
+    }
+
+    // Build one movie card. It is a button, so it also works from the keyboard
+    function makeCard(movie) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+
+      // Only recommendations have a score
+      let details = String(movie.year);
+      if (movie.score !== undefined) details += `, similarity ${movie.score.toFixed(2)}`;
+
+      card.append(makePoster(movie), makeText("title", movie.title), makeText("details", details));
+      if (movie.score !== undefined) card.append(makeText("description", movie.description));
+
+      card.addEventListener("click", () => showSimilar(movie));
+      return card;
+    }
+
+    // Ask our Python server for something
+    async function getJson(address) {
+      const response = await fetch(address);
+      if (!response.ok) throw new Error(`The server answered ${response.status}`);
+      return response.json();
+    }
+
+    function showError(text) {
+      error.textContent = text;
+      error.hidden = false;
+    }
+
+    // Ask the server, then let "show" put the answer on the page
+    let latest = 0;
+    async function update(address, show) {
+      const mine = ++latest;               // if you click again quickly, only the last click counts
+      error.hidden = true;
+      try {
+        const answer = await getJson(address);
+        if (mine !== latest) return;
+        show(answer);
+        results.hidden = false;
+      } catch {
+        if (mine !== latest) return;
+        showError("Couldn't get your movies. Check that the server is still running, then try again.");
+      }
+      // Move up to the answer, because you may have clicked far down the page
+      const target = !error.hidden ? error : chosen.hidden ? resultsTitle : chosen;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    }
+
+    function showCards(title, hint, movies) {
+      resultsTitle.textContent = title;
+      resultsHint.textContent = hint;
+      document.getElementById("matches").replaceChildren(...movies.map(makeCard));
+    }
+
+    // When you click a movie: show that movie, and 3 similar ones under it
+    // encodeURIComponent makes spaces and symbols safe inside an address
+    function showSimilar(movie) {
+      update(`/similar?title=${encodeURIComponent(movie.title)}`, (movies) => {
+        const title = document.createElement("h2");
+        title.textContent = movie.title;
+        const year = document.createElement("p");
+        year.className = "year";
+        year.textContent = movie.year;
+        const description = document.createElement("p");
+        description.textContent = movie.description;
+
+        const details = document.createElement("div");
+        details.append(title, year, description);
+        chosen.replaceChildren(makePoster(movie), details);
+        chosen.hidden = false;
+        showCards(`Movies like ${movie.title}`, "The 3 closest stories. Click one to keep exploring.", movies);
+      });
+    }
+
+    // When you press "Find movies"
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();              // stop the browser reloading the page
+      const request = mood.value.trim();
+      if (!request) return;
+      update(`/recommend?request=${encodeURIComponent(request)}`, (answer) => {
+        chosen.hidden = true;
+        if (answer.type === "title") {
+          const hint = answer.movies.length === 1 ? "Click it to see similar movies." : "Click one to see similar movies.";
+          showCards(`Search results for “${request}”`, hint, answer.movies);
+        } else {
+          showCards(`Recommended for “${request}”`, "No movie has this name, so these are the closest by mood and story.", answer.movies);
+        }
+      });
+    });
+
+    // Clicking an example fills the box and searches
+    for (const button of document.querySelectorAll("#examples button")) {
+      button.addEventListener("click", () => {
+        mood.value = button.textContent;
+        form.requestSubmit();
+      });
+    }
+
+    // When the page opens: show every movie
+    getJson("/movies")
+      .then((movies) => document.getElementById("movies").append(...movies.map(makeCard)))
+      .catch(() => showError("Couldn't load the movies. Check that the server is running, then refresh."));
+  </script>
+</body>
+</html>

@@ -14,6 +14,7 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [lec-6](FDE-1/lec-6) | An AI agent with tools: calculator, live weather and currency |
 | [prems-assistant](FDE-1/prems-assistant) | A chat web page that brings lectures 3 to 6 together |
 | [website_builder](FDE-1/website_builder) | An AI agent that writes websites from a description, in the terminal |
+| [netflix-movie-recommend](FDE-1/netflix-movie-recommend) | A movie recommender web page that uses embeddings from a local open-source model |
 
 ## Run a project
 
@@ -23,5 +24,7 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 2. Go to a project folder, for example: `cd FDE-1/prems-assistant`
 3. Start the app: `uv run fastapi dev main.py`
 4. Open http://127.0.0.1:8000
+
+The movie recommender needs no API key, so skip step 1 for that one.
 
 Lectures 3 and 4 have no web page, so use http://127.0.0.1:8000/docs or Postman for those.
