@@ -227,7 +227,7 @@
       card.append(makePoster(movie), makeText("title", movie.title), makeText("details", details));
       if (movie.score !== undefined) card.append(makeText("description", movie.description));
 
-      card.addEventListener("click", () => showSimilar(movie));
+      card.addEventListener("click", () => goTo({ movie: movie.title }));
       return card;
     }
 
@@ -266,7 +266,8 @@
       // Move up to the answer, because you may have clicked far down the page
       const target = !error.hidden ? error : chosen.hidden ? resultsTitle : chosen;
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "start" });
+      // An error goes in the middle, so the search box above it stays in view
+      target.scrollIntoView({ block: target === error ? "center" : "start" });
     }
 
     function showCards(title, hint, movies) {
@@ -295,10 +296,8 @@
       });
     }
 
-    // When you press "Find movies"
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();              // stop the browser reloading the page
-      const request = mood.value.trim();
+    // When you search: show the movie with that name, or movies that fit the mood
+    function showSearch(request) {
       update(`/recommend?request=${encodeURIComponent(request)}`, (answer) => {
         chosen.hidden = true;
         if (answer.type === "title") {
@@ -308,6 +307,46 @@
           showCards(`Recommended for “${request}”`, "No movie has this name, so these are the closest by mood and story.", answer.movies);
         }
       });
+    }
+
+    // ---------- The Back button ----------
+    // Every search and click gets its own address, such as /?movie=Dangal.
+    // So Back, Forward, refresh and sharing a link all work.
+
+    function goTo(place) {
+      const address = `/?${new URLSearchParams(place)}`;
+      if (address !== location.pathname + location.search) history.pushState(null, "", address);
+      showAddress();
+    }
+
+    // Read the address and show what it asks for
+    function showAddress() {
+      const address = new URLSearchParams(location.search);
+      if (address.has("movie")) {
+        const movie = allMovies.find((movie) => movie.title === address.get("movie"));
+        if (movie) return showSimilar(movie);
+        results.hidden = true;
+        return showError("That movie isn't in the list.");
+      }
+      if (address.has("search")) {
+        mood.value = address.get("search");
+        return showSearch(mood.value);
+      }
+      // No search and no movie: the first screen
+      latest++;                            // ignore any answer still on its way
+      results.hidden = true;
+      error.hidden = true;
+      mood.value = "";
+      window.scrollTo(0, 0);
+    }
+
+    history.scrollRestoration = "manual";  // we choose where to scroll
+    window.addEventListener("popstate", showAddress);   // Back or Forward was pressed
+
+    // When you press "Find movies"
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();              // stop the browser reloading the page
+      goTo({ search: mood.value.trim() });
     });
 
     // Clicking an example fills the box and searches
@@ -335,6 +374,7 @@
       .then((movies) => {
         allMovies = movies;
         filterButtons[0].click();
+        if (location.search) showAddress();   // opened from a link or refreshed
       })
       .catch(() => showError("Couldn't load the movies. Check that the server is running, then refresh."));
   </script>

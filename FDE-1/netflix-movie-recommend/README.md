@@ -9,6 +9,7 @@ It uses [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5),
 - **Search a name:** shows only that movie. Part of a name and small spelling mistakes work too.
 - **Click a movie:** shows its details and the 3 movies most like it.
 - **Browse:** filter the full list by Bollywood or Hollywood.
+- **Share:** every search and movie has its own link, such as `/?movie=Dangal`, so the Back button works too.
 
 ## Run it
 
