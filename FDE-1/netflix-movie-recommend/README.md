@@ -39,6 +39,12 @@ You can skip step 1. Movies without a poster show a coloured tile with the title
 2. Run `uv run get_posters.py` again. It skips the posters you already have.
 3. Restart the server.
 
+## Run the tests
+
+`uv run pytest`
+
+The tests are in the `tests` folder. They need the model, so start the app once first.
+
 ## Limits
 
 - It only knows the short descriptions in `movies.json`, so a vague mood can miss.
