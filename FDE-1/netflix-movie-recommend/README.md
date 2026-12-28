@@ -34,6 +34,8 @@ You can skip step 1. Movies without a poster show a coloured tile with the title
 | `/recommend?request=lost in space` | A movie found by name, or the 3 best for a mood |
 | `/similar?title=Dangal` | The 3 movies most like this one |
 
+Add `&limit=5` to the last two to get a different number of recommendations, from 1 to 10.
+
 ## Add a movie
 
 1. Copy an entry in `movies.json` and change its details. `wikipedia` is the exact title of the film's Wikipedia page.

@@ -28,7 +28,7 @@ def cosine_similarity(a, b):
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
-# STEP 4: compare one vector with every movie, sort, keep the best 3
+# STEP 4: compare one vector with every movie, sort, keep the best ones (3 unless you ask for more)
 def find_closest(vector, skip=None, limit=3):
     matches = []
     for movie, movie_vector in zip(movies, movie_vectors):
@@ -41,10 +41,10 @@ def find_closest(vector, skip=None, limit=3):
     return matches[:limit]
 
 
-# The 3 movies closest to one of our own movies.
+# The movies closest to one of our own movies.
 # We already have its vector, so the model has nothing to do.
-def find_similar(movie):
-    return find_closest(movie_vectors[movies.index(movie)], skip=movie)
+def find_similar(movie, limit=3):
+    return find_closest(movie_vectors[movies.index(movie)], skip=movie, limit=limit)
 
 
 # STEP 5: did you type a movie's name? Embeddings only know the descriptions, so check the titles too
@@ -87,21 +87,24 @@ def all_movies():
 # You typed a movie name: send back only that movie (you click it to see similar ones).
 # You typed a mood: turn it into a vector, then send back the closest movies.
 @app.get("/recommend")
-def recommend(request: str = Query(min_length=1, max_length=200)):
+def recommend(
+    request: str = Query(min_length=1, max_length=200),
+    limit: int = Query(default=3, ge=1, le=10),   # how many movies for a mood, from 1 to 10
+):
     found = find_by_title(request)
     if found:
         return {"type": "title", "movies": found}
 
     request_vector = list(model.embed([request]))[0]
-    return {"type": "mood", "movies": find_closest(request_vector)}
+    return {"type": "mood", "movies": find_closest(request_vector, limit=limit)}
 
 
-# You clicked a movie: find 3 like it
+# You clicked a movie: find others like it
 @app.get("/similar")
-def similar(title: str):
+def similar(title: str, limit: int = Query(default=3, ge=1, le=10)):
     for movie in movies:
         if movie["title"] == title:
-            return find_similar(movie)
+            return find_similar(movie, limit)
     raise HTTPException(404, "Movie not found")
 
 

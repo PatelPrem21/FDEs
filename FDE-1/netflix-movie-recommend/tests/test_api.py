@@ -40,3 +40,16 @@ def test_similar_sends_3_other_movies():
 
 def test_similar_with_an_unknown_movie_is_not_found():
     assert client.get("/similar", params={"title": "No such movie"}).status_code == 404
+
+
+def test_limit_changes_how_many_movies_you_get():
+    mood = client.get("/recommend", params={"request": "lost in space", "limit": 5}).json()
+    similar = client.get("/similar", params={"title": "Dangal", "limit": 1}).json()
+    assert len(mood["movies"]) == 5
+    assert len(similar) == 1
+
+
+def test_limit_must_be_from_1_to_10():
+    for limit in (0, 11):
+        response = client.get("/recommend", params={"request": "lost in space", "limit": limit})
+        assert response.status_code == 422
