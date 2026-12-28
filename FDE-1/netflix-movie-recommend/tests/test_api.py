@@ -53,3 +53,17 @@ def test_limit_must_be_from_1_to_10():
     for limit in (0, 11):
         response = client.get("/recommend", params={"request": "lost in space", "limit": limit})
         assert response.status_code == 422
+
+
+def test_an_empty_search_gets_a_clear_message():
+    for request in ("", "   ", "!!!"):
+        response = client.get("/recommend", params={"request": request})
+        assert response.status_code == 422
+        assert response.json()["detail"] == "Type a mood or a movie name first."
+
+
+def test_a_very_long_search_gets_a_clear_message():
+    assert client.get("/recommend", params={"request": "a" * 200}).status_code == 200
+    response = client.get("/recommend", params={"request": "a" * 201})
+    assert response.status_code == 422
+    assert "too long" in response.json()["detail"]

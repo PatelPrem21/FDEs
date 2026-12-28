@@ -150,7 +150,7 @@
   <main>
     <h1>What are you in the mood for?</h1>
     <form id="form">
-      <input id="mood" maxlength="200" placeholder="A mood, a story or a movie name" aria-label="Mood or movie name" autocomplete="off" required>
+      <input id="mood" placeholder="A mood, a story or a movie name" aria-label="Mood or movie name" autocomplete="off">
       <button id="find">Find movies</button>
     </form>
     <div id="examples">
@@ -234,8 +234,13 @@
     // Ask our Python server for something
     async function getJson(address) {
       const response = await fetch(address);
-      if (!response.ok) throw new Error(`The server answered ${response.status}`);
-      return response.json();
+      const answer = await response.json();
+      if (!response.ok) {
+        const problem = new Error(`The server answered ${response.status}`);
+        problem.advice = answer.detail;    // the message we wrote in main.py
+        throw problem;
+      }
+      return answer;
     }
 
     function showError(text) {
@@ -253,9 +258,10 @@
         if (mine !== latest) return;
         show(answer);
         results.hidden = false;
-      } catch {
+      } catch (problem) {
         if (mine !== latest) return;
-        showError("Couldn't get your movies. Check that the server is still running, then try again.");
+        results.hidden = true;             // don't leave old results under an error
+        showError(problem.advice || "Couldn't get your movies. Check that the server is still running, then try again.");
       }
       // Move up to the answer, because you may have clicked far down the page
       const target = !error.hidden ? error : chosen.hidden ? resultsTitle : chosen;
@@ -293,7 +299,6 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();              // stop the browser reloading the page
       const request = mood.value.trim();
-      if (!request) return;
       update(`/recommend?request=${encodeURIComponent(request)}`, (answer) => {
         chosen.hidden = true;
         if (answer.type === "title") {

@@ -10,6 +10,8 @@ from fastembed import TextEmbedding
 
 app = FastAPI()
 
+MAX_LETTERS = 200   # longest search we accept
+
 # STEP 1: load the movies
 with open("movies.json", encoding="utf-8") as f:
     movies = json.load(f)
@@ -88,9 +90,15 @@ def all_movies():
 # You typed a mood: turn it into a vector, then send back the closest movies.
 @app.get("/recommend")
 def recommend(
-    request: str = Query(min_length=1, max_length=200),
+    request: str,
     limit: int = Query(default=3, ge=1, le=10),   # how many movies for a mood, from 1 to 10
 ):
+    # Stop early with a clear message if there is nothing useful to search for
+    if not any(letter.isalnum() for letter in request):
+        raise HTTPException(422, "Type a mood or a movie name first.")
+    if len(request) > MAX_LETTERS:
+        raise HTTPException(422, f"That search is too long. Use at most {MAX_LETTERS} letters.")
+
     found = find_by_title(request)
     if found:
         return {"type": "title", "movies": found}
