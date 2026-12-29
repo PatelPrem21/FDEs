@@ -15,6 +15,12 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [prems-assistant](GenAI/prems-assistant) | A chat web page that brings lectures 3 to 6 together |
 | [website_builder](GenAI/website_builder) | An AI agent that writes websites from a description, in the terminal |
 | [netflix-movie-recommend](GenAI/netflix-movie-recommend) | A movie recommender web page that uses embeddings from a local open-source model |
+| [rag](GenAI/rag) | RAG: answers from your own documents (planned) |
+| [mcp](GenAI/mcp) | MCP: one standard way to give tools to AI apps (planned) |
+
+## NewTech
+
+The technologies I am learning next, such as SQL, Docker, LangGraph and AWS, with one numbered folder for each. See [the full list](NewTech).
 
 ## Run a project
 
