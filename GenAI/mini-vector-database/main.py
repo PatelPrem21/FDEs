@@ -45,3 +45,17 @@ ms = (time.perf_counter() - start) * 1000
 
 print("IVF closest:", result)
 print(f"Compared {checked:,} vectors in {ms:.1f} ms")
+
+# STEP 6: recall = how many of the real top 5 did IVF find? Try 50 questions
+test_questions = vectors[rng.choice(len(vectors), 50, replace=False)]
+
+print("\nprobes | compared | recall")
+for probes in [1, 5, 20, 30, 40, 50, 70, 100]:
+    found = 0
+    total_checked = 0
+    for q in test_questions:
+        correct = brute_force(q)
+        result, checked = ivf_search(q, probes=probes)
+        found += len(set(correct) & set(result))
+        total_checked += checked
+    print(f"{probes:>6} | {total_checked // 50:>8,} | {found / (50 * 5):.0%}")
