@@ -24,3 +24,24 @@ ms = (time.perf_counter() - start) * 1000
 
 print("Closest:", result)
 print(f"Compared {len(vectors):,} vectors in {ms:.1f} ms")
+
+# STEP 4: build the index: pick 100 centre points, then put every vector in its closest group
+centroids = vectors[rng.choice(len(vectors), 100, replace=False)]
+closest_group = np.argmax(vectors @ centroids.T, axis=1)
+groups = [np.where(closest_group == g)[0] for g in range(100)]
+
+
+# STEP 5: IVF search = look only inside the closest groups
+def ivf_search(question, probes=5, limit=5):
+    best_groups = np.argsort(-(centroids @ question))[:probes]
+    ids = np.concatenate([groups[g] for g in best_groups])
+    scores = vectors[ids] @ question
+    return ids[np.argsort(-scores)[:limit]], len(ids)
+
+
+start = time.perf_counter()
+result, checked = ivf_search(question)
+ms = (time.perf_counter() - start) * 1000
+
+print("IVF closest:", result)
+print(f"Compared {checked:,} vectors in {ms:.1f} ms")
