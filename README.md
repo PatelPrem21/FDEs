@@ -15,6 +15,7 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [prems-assistant](GenAI/prems-assistant) | A chat web page that brings lectures 3 to 6 together |
 | [website_builder](GenAI/website_builder) | An AI agent that writes websites from a description, in the terminal |
 | [netflix-movie-recommend](GenAI/netflix-movie-recommend) | A movie recommender web page that uses embeddings from a local open-source model |
+| [mini-vector-database](GenAI/mini-vector-database) | A small vector database from scratch: brute force, IVF search and recall |
 | [rag](GenAI/rag) | RAG: answers from your own documents (planned) |
 | [mcp](GenAI/mcp) | MCP: one standard way to give tools to AI apps (planned) |
 
@@ -31,6 +32,6 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 3. Start the app: `uv run fastapi dev main.py`
 4. Open http://127.0.0.1:8000
 
-The movie recommender needs no API key, so skip step 1 for that one.
+The movie recommender and the mini vector database need no API key, so skip step 1 for those. The mini vector database has no web page: start it with `uv run main.py`.
 
 Lectures 3 and 4 have no web page, so use http://127.0.0.1:8000/docs or Postman for those.
