@@ -46,7 +46,7 @@ Create a **Web Service** from this repo with these settings:
 
 | Setting | Value |
 | --- | --- |
-| Root Directory | `FDE-1/prems-assistant` |
+| Root Directory | `GenAI/prems-assistant` |
 | Language | Python 3 |
 | Build Command | `uv sync --frozen` |
 | Start Command | `uv run --frozen fastapi run main.py --host 0.0.0.0 --port $PORT` |
