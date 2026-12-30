@@ -16,7 +16,8 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [website_builder](GenAI/website_builder) | An AI agent that writes websites from a description, in the terminal |
 | [netflix-movie-recommend](GenAI/netflix-movie-recommend) | A movie recommender web page that uses embeddings from a local open-source model |
 | [mini-vector-database](GenAI/mini-vector-database) | A small vector database from scratch: brute force, IVF search and recall |
-| [rag](GenAI/rag) | RAG: answers from your own documents (planned) |
+| [lec-11](GenAI/lec-11) | RAG: a bike shop assistant that answers from its own policy files |
+| [lec-12](GenAI/lec-12) | RAG and better RAG (notes for lectures 11 and 12) |
 | [mcp](GenAI/mcp) | MCP: one standard way to give tools to AI apps (planned) |
 
 ## NewTech
@@ -27,11 +28,11 @@ The technologies I am learning next, such as SQL, Docker, LangGraph and AWS, wit
 
 You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key.
 
-1. Create one file named `.env` in this main folder, with this line: `ANTHROPIC_API_KEY=your-key-here`. Every project uses this same file, and Git ignores it.
+1. Create one file named `.env` in this main folder, with this line: `ANTHROPIC_API_KEY=your-key-here`. Every project uses this same file, and Git ignores it. Lecture 11 also needs `PINECONE_API_KEY=your-key-here`.
 2. Go to a project folder, for example: `cd GenAI/prems-assistant`
 3. Start the app: `uv run fastapi dev main.py`
 4. Open http://127.0.0.1:8000
 
 The movie recommender and the mini vector database need no API key, so skip step 1 for those. The mini vector database has no web page: start it with `uv run main.py`.
 
-Lectures 3 and 4 have no web page, so use http://127.0.0.1:8000/docs or Postman for those.
+Lectures 3 and 4 have no web page, so use http://127.0.0.1:8000/docs or Postman for those. Lecture 11 has its own steps in [its README](GenAI/lec-11).
