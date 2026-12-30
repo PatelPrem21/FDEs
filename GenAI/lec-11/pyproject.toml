@@ -1,0 +1,24 @@
+[project]
+name = "lec-11"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "PatelPrem21", email = "225044131+PatelPrem21@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.25.0",
+    "fastapi>=0.170.4",
+    "fastembed>=0.10.0",
+    "pinecone>=11.1.0",
+    "python-dotenv>=1.2.5",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+lec-11 = "lec_11:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
