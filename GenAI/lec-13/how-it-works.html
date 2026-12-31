@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How structured output works</title>
+<style>
+:root{color-scheme:light dark;--text-primary:#222;--text-secondary:#555;--text-muted:#6b6b6b;--text-success:#187a3a;--text-danger:#b3261e;--text-accent:#2563c9;--surface-1:#f5f5f3;--border:#ccc}
+@media(prefers-color-scheme:dark){:root{--text-primary:#eee;--text-secondary:#bbb;--text-muted:#999;--text-success:#6fce8d;--text-danger:#ff8a80;--text-accent:#8ab4ff;--surface-1:#262626;--border:#444}}
+body{background:light-dark(#fff,#181818);margin:0;padding:24px 16px}
+</style>
+</head>
+<body>
+<style>
+#so{color:var(--text-primary);font:14px/1.5 system-ui,sans-serif;max-width:640px;margin:auto}
+#so .lane{position:relative;display:flex;justify-content:space-between;margin:4px 0 30px}
+#so .node{width:27%;text-align:center;padding:9px 2px;border:1px solid var(--border);border-radius:10px;background:var(--surface-1);transition:.3s;box-sizing:border-box}
+#so .node.on{border-color:var(--text-accent);box-shadow:0 0 0 1px var(--text-accent)}
+#so .pk{position:absolute;top:calc(100% + 5px);transform:translateX(-50%);color:var(--text-accent);font-size:12px;white-space:nowrap;transition:left 1.1s ease-in-out}
+#so h3{font-size:16px;font-weight:600;margin:0 0 2px}
+#so p{margin:0 0 10px;color:var(--text-secondary)}
+#so .stage{min-height:310px}
+#so .box{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;overflow-wrap:anywhere}
+#so .code{font:13px/1.65 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#so .in{opacity:0;animation:so .45s forwards}
+#so .row{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+#so .ok{color:var(--text-success)}#so .no{color:var(--text-danger)}#so .mut{color:var(--text-muted)}
+#so .no b{text-decoration:line-through}
+#so .ctl{display:flex;gap:8px;align-items:center;margin-top:8px}
+#so button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer}
+#so button:disabled{opacity:.4;cursor:default}
+#so .n{margin-left:auto;color:var(--text-muted)}
+@keyframes so{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#so .in{animation-duration:.01s;animation-delay:0s!important}#so .pk{transition:none}}
+</style>
+<div id="so">
+<div class="lane"><div class="node">Customer</div><div class="node">Your server</div><div class="node">Claude</div><div class="pk"></div></div>
+<div class="stage" aria-live="polite"></div>
+<div class="ctl"><button data-b>Back</button><button data-p>Pause</button><button data-f>Next</button><span class="n"></span></div>
+</div>
+<script>
+(function(){
+const R=document.getElementById('so'),$=s=>R.querySelector(s);
+const line=(h,i,c='')=>`<div class="in ${c}" style="animation-delay:${(.25+i*.4).toFixed(2)}s">${h}</div>`;
+const box=(a,c='code')=>`<div class="box ${c}">${a.map((x,i)=>line(x,i)).join('')}</div>`;
+const pick=(done,field,opts)=>`<div class="box code">{${done.map(d=>`<div>  ${d},</div>`).join('')}<div>  "${field}": <span class="in ok" style="animation-delay:2.6s"><b>${opts.find(o=>o[1]==1)[0]}</b></span></div></div>`+
+ `<div class="box">`+opts.map((o,i)=>line(`<span class="${o[1]?(o[1]==1?'ok':''):'no'}"><b>${o[0]}</b></span><span class="${o[1]?'mut':'no'}">${o[2]}</span>`,i*1.4,'row')).join('')+`</div>`;
+const S=[
+[0,1,'message','1. The customer writes normally','Your server gets plain text. It can store it, but it can\'t tell which part is the amount.',box(['"I\'m Asha. I sent 500 euro to my landlord and it never arrived. I can\'t pay my rent!"'],'')],
+[1,1,'','2. Your class becomes a schema','The library turns your Complaint class into JSON Schema, the rules for the empty form.',box(['customer_name → text or null','problem       → card | loan | transfer | fees | other','amount        → number or null','currency      → text or null','urgency       → low | medium | high','summary       → text'])],
+[1,2,'text + rules + schema','3. One request goes to Claude','messages.parse sends everything together.',box(['<b>system</b>: Never guess. Use null if missing.','<b>messages</b>: "I\'m Asha. I sent 500 euro..."','<b>schema</b>: the empty form'])],
+[2,2,'','4. Claude writes one small piece at a time','Before each piece, anything that would break the schema is blocked. "Missing money" isn\'t in your Literal list.',pick(['"customer_name": "Asha"'],'problem',[['"transfer"',1,'allowed, best fit'],['"card"',2,'allowed, worse fit'],['"missing money"',0,'blocked by schema']])],
+[2,2,'','5. The type is enforced too','amount must be a number, so words are blocked.',pick(['"customer_name": "Asha"','"problem": "transfer"'],'amount',[['500',1,'allowed, best fit'],['5000',2,'allowed, but wrong!'],['"five hundred"',0,'blocked by schema']])+'<p>The schema can\'t tell that 5000 is wrong. Claude\'s understanding picks 500.</p>'],
+[2,1,'filled JSON','6. The finished form comes back','Pydantic checks it and gives you a Python object.',box(['{ "customer_name": "Asha", "problem": "transfer", "amount": 500, "currency": "EUR", "urgency": "high", "summary": "..." }','↓','<span class="ok">form.amount  →  500.0</span>'])],
+[1,1,'','7. Your server checks the values','Right shape doesn\'t mean right values. This is the part you\'ll write in step 2.',box(['<span class="ok">✓ amount is more than 0</span>','<span class="ok">✓ currency is one we support</span>','<span class="ok">✓ customer name is present</span>','<span class="no">✗ amount = -40 would be stopped here</span>'],'')],
+[1,0,'reply','8. Your server acts','Only now is the complaint saved and answered. Claude never touched your database.',box(['Complaint saved','High urgency: goes to the top of the queue','Reply to Asha: "We\'re looking for your 500 EUR transfer."'],'')]
+];
+const X=[13.5,50,86.5];let i=0,play=true,t;
+function show(){clearTimeout(t);const s=S[i],k=$('.pk');
+R.querySelectorAll('.node').forEach((n,j)=>n.classList.toggle('on',j==s[1]));
+k.style.transition='none';k.style.left=X[s[0]]+'%';k.textContent=s[2]?'● '+s[2]:'';void k.offsetWidth;k.style.transition='';k.style.left=X[s[1]]+'%';
+$('.stage').innerHTML=`<h3>${s[3]}</h3><p>${s[4]}</p>${s[5]}`;
+$('.n').textContent=(i+1)+' / '+S.length;$('[data-b]').disabled=i==0;$('[data-f]').disabled=i==S.length-1;
+if(i==S.length-1)play=false;$('[data-p]').textContent=play?'Pause':(i==S.length-1?'Replay':'Play');
+if(play)t=setTimeout(()=>{i++;show()},8000)}
+$('[data-b]').onclick=()=>{play=false;i--;show()};
+$('[data-f]').onclick=()=>{play=false;i++;show()};
+$('[data-p]').onclick=()=>{if(i==S.length-1){i=0;play=true}else play=!play;show()};
+show()})();
+</script>
+</body>
+</html>
