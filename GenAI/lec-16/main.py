@@ -2,6 +2,7 @@ import base64
 import io
 
 import anthropic
+import av
 from dotenv import find_dotenv, load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -21,12 +22,39 @@ def image_block(data, media_type):
     text = base64.b64encode(data).decode()     # bytes -> letters
     return {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": text}}
 
+
 # Audio -> the words that were said
 def listen(data):
     parts, info = whisper.transcribe(io.BytesIO(data), vad_filter=True)    # vad_filter skips silence
     text = " ".join(part.text.strip() for part in parts)
     print("Whisper heard:", info.language, "|", text)
     return text
+
+
+# Video -> a few frames (with their times) + the words
+def watch(data):
+    blocks = []
+    with av.open(io.BytesIO(data)) as video:
+        has_sound = len(video.streams.audio) > 0
+        seconds = (video.duration or 0) / 1_000_000
+        gap = max(2, seconds / 15)                     # one frame every 2 seconds, about 15 at most
+        next_time = 0
+
+        for frame in video.decode(video=0):
+            if frame.time < next_time or len(blocks) >= 30:
+                continue                               # skip this frame
+            image = frame.to_image().rotate(frame.rotation, expand=True)     # phone videos can be sideways
+            image.thumbnail((800, 800))                # smaller = cheaper
+            photo = io.BytesIO()
+            image.save(photo, "JPEG")
+            blocks.append({"type": "text", "text": f"Frame at {frame.time:.0f} seconds:"})
+            blocks.append(image_block(photo.getvalue(), "image/jpeg"))
+            next_time += gap
+
+    words = listen(data) if has_sound else ""
+    print("Frames sent:", len(blocks) // 2)
+    blocks.append({"type": "text", "text": f"Words in the video: {words or '(none)'}"})
+    return blocks
 
 
 def ask_claude(blocks):
@@ -43,7 +71,6 @@ def page():
     return FileResponse("index.html")
 
 
-
 @app.post("/ask")
 def ask(question: str = Form(...), file: UploadFile = File(...)):
     data = file.file.read()
@@ -53,9 +80,13 @@ def ask(question: str = Form(...), file: UploadFile = File(...)):
         if len(data) > MAX_IMAGE:
             raise HTTPException(400, "This image is too big. The limit is 7 MB.")
         blocks = [image_block(data, kind)]
-    elif kind == "audio/wav" or kind == "audio/mp3":
-        text = listen(data)
-        blocks = [{"type": "text", "text": text}]
+    elif kind.startswith("audio/"):
+        words = listen(data)
+        if not words:
+            raise HTTPException(400, "Whisper heard no words in this file.")
+        blocks = [{"type": "text", "text": f"Words from the audio file:\n{words}"}]
+    elif kind.startswith("video/"):
+        blocks = watch(data)
     else:
         raise HTTPException(400, f"We can't read this file type yet: {kind}")
 
