@@ -18,6 +18,9 @@ This repo holds my Forward Deployed Engineer learning and projects. I am followi
 | [mini-vector-database](GenAI/mini-vector-database) | A small vector database from scratch: brute force, IVF search and recall |
 | [lec-11](GenAI/lec-11) | RAG: a bike shop assistant that answers from its own policy files |
 | [lec-12](GenAI/lec-12) | RAG and better RAG (notes for lectures 11 and 12) |
+| [lec-13](GenAI/lec-13) | Structured output: Claude fills in a complaint form |
+| [lec-14-15](GenAI/lec-14-15) | MCP: a task manager server, and a chat where Claude uses its tools |
+| [lec-16](GenAI/lec-16) | A web page to ask Claude about an image, audio or video file |
 | [mcp](GenAI/mcp) | MCP: one standard way to give tools to AI apps (planned) |
 
 ## NewTech
