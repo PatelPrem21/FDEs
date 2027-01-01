@@ -1,0 +1,26 @@
+[project]
+name = "lec-16"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "PatelPrem21", email = "225044131+PatelPrem21@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.25.0",
+    "av<19",
+    "fastapi>=0.170.9",
+    "faster-whisper>=1.2.1",
+    "pillow>=13.0.0",
+    "python-dotenv>=1.2.5",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+lec-16 = "lec_16:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
