@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How multimodal AI works</title>
+<style>
+:root{color-scheme:light dark;--text-primary:#222;--text-secondary:#555;--text-muted:#6b6b6b;--text-success:#187a3a;--text-danger:#b3261e;--text-accent:#2563c9;--surface-1:#f5f5f3;--border:#ccc}
+@media(prefers-color-scheme:dark){:root{--text-primary:#eee;--text-secondary:#bbb;--text-muted:#999;--text-success:#6fce8d;--text-danger:#ff8a80;--text-accent:#8ab4ff;--surface-1:#262626;--border:#444}}
+body{background:light-dark(#fff,#181818);margin:0;padding:24px 16px}
+</style>
+</head>
+<body>
+<style>
+#mm{color:var(--text-primary);font:14px/1.5 system-ui,sans-serif;max-width:640px;margin:auto}
+#mm .tabs,#mm .ctl{display:flex;gap:8px;align-items:center}
+#mm .tabs{margin-bottom:14px}
+#mm button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer}
+#mm .tabs button.on{border-color:var(--text-accent);box-shadow:0 0 0 1px var(--text-accent);font-weight:600}
+#mm button:disabled{opacity:.4;cursor:default}
+#mm .n{margin-left:auto;color:var(--text-muted)}
+#mm .lane{display:flex;justify-content:space-between;gap:6px;margin-bottom:14px}
+#mm .node{flex:1;text-align:center;font-size:12px;padding:7px 2px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);transition:.3s}
+#mm .node.on{border-color:var(--text-accent);box-shadow:0 0 0 1px var(--text-accent)}
+#mm h3{font-size:16px;font-weight:600;margin:0 0 2px}
+#mm p{margin:0 0 10px;color:var(--text-secondary)}
+#mm .stage{min-height:340px}
+#mm .box{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;overflow-wrap:anywhere}
+#mm .code{font:13px/1.65 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#mm .in{opacity:0;animation:mm .45s forwards}
+#mm .ok{color:var(--text-success)}#mm .no{color:var(--text-danger)}#mm .mut{color:var(--text-muted)}#mm .ac{color:var(--text-accent)}
+#mm svg{display:block;max-width:100%;margin:0 auto}
+#mm .pic{width:300px}
+#mm .strip{display:flex;gap:6px}#mm .strip>div{flex:1;min-width:0;text-align:center;font-size:12px}
+#mm .strip svg{width:100%;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+#mm .ctl{margin-top:8px}
+#mm .ln{fill:none;stroke:var(--text-primary);stroke-width:5;stroke-linecap:round}
+#mm .gr{fill:var(--text-accent);fill-opacity:.18;stroke:var(--text-accent);stroke-width:1.5}
+#mm .bar{fill:var(--text-accent);transform-box:fill-box;transform-origin:center;animation:mmw .9s ease-in-out infinite alternate}
+@keyframes mm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mmw{from{transform:scaleY(.35)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#mm .in{animation-duration:.01s;animation-delay:0s!important}#mm .bar{animation:none}}
+</style>
+<div id="mm">
+<div class="tabs"><button>Image</button><button>Audio</button><button>Video</button></div>
+<div class="lane"></div>
+<div class="stage" aria-live="polite"></div>
+<div class="ctl"><button data-b>Back</button><button data-p>Pause</button><button data-f>Next</button><span class="n"></span></div>
+</div>
+<script>
+(function(){
+const R=document.getElementById('mm'),$=s=>R.querySelector(s);
+const ln=(h,i,c='')=>`<div class="in ${c}" style="animation-delay:${(.25+i*.5).toFixed(2)}s">${h}</div>`;
+const box=(a,c='')=>`<div class="box ${c}">${a.map((x,i)=>ln(x,i)).join('')}</div>`;
+// a bike; bent=true shows the broken front wheel
+const bike=(bent)=>`<circle class="ln" cx="90" cy="150" r="46"/>${bent?'<path class="ln" style="stroke:var(--text-danger)" d="M246 104q46 4 42 50q-30 14-22 40q-62 8-62-42q0-44 42-48"/>':'<circle class="ln" cx="246" cy="150" r="46"/>'}<path class="ln" d="M90 150L130 82H220L160 150H90M130 82L160 150M246 150L212 56H238M122 68H142M130 82L126 68"/>`;
+const pic=(extra='')=>`<svg class="pic" viewBox="0 0 336 224" role="img" aria-label="A bike with a bent front wheel"><rect x="1" y="1" width="334" height="222" rx="6" style="fill:var(--surface-1);stroke:var(--border)"/>${bike(1)}${extra}</svg>`;
+let grid='';for(let y=0;y<8;y++)for(let x=0;x<12;x++)grid+=`<rect class="gr in" style="animation-name:mmf;animation-delay:${(.5+(y*12+x)*.035).toFixed(2)}s" x="${x*28}" y="${y*28}" width="28" height="28"/>`;
+const wave=(cut)=>{let s='';for(let i=0;i<48;i++){const h=12+Math.abs(Math.sin(i*.9)*Math.cos(i*.23))*74;s+=`<rect class="bar" style="animation-delay:-${(i*.13%1.6).toFixed(2)}s" x="${i*12+4}" y="${50-h/2}" width="6" height="${h}" rx="3"/>`}
+if(cut)for(let i=1;i<6;i++)s+=`<path class="in" style="stroke:var(--text-danger);stroke-width:2;stroke-dasharray:5 4;animation-name:mmf;animation-delay:${i*.4}s" d="M${i*96-1} 0V100"/>`;return `<div class="box"><svg viewBox="0 0 580 100" role="img" aria-label="A sound wave">${s}</svg></div>`};
+const fr=(t,b,i,l)=>`<div class="in" style="animation-delay:${.3+i*.6}s"><svg viewBox="0 0 336 224">${bike(b)}</svg>${t}${l?'<br><span class="mut">'+l+'</span>':''}</div>`;
+const strip=(l)=>`<div class="strip" style="margin-bottom:10px">${fr('0 s',0,0,l)}${fr('2 s',0,1,l)}${fr('4 s',1,2,l)}${fr('6 s',1,3,l)}</div>`;
+const T=[
+{n:['You','Server','Claude'],s:[
+[0,'1. You upload a photo and a question','Your bike\'s front wheel is bent, and you want to know what to do.',pic()+'<p></p>'+box(['"What is damaged?"'])],
+[1,'2. Your server turns the photo into text','A photo is bytes, but the request is JSON, which holds only text. So the bytes are written as letters. This is called base64.',box(['photo bytes   ff d8 ff e0 00 10 ...','      ↓','base64        "/9j/4AAQ..."'],'code')+box(['Base64 only carries the photo. Claude doesn\'t read these letters. They become the photo again on the other side.'])],
+[1,'3. One message, two blocks','The photo and the question travel together.',box(['"content": [','  {"type": <span class="ac">"image"</span>, "source": {"type": "base64", ...}},','  {"type": <span class="ac">"text"</span>, "text": "What is damaged?"}',']'],'code')],
+[2,'4. The photo is cut into small squares','Each square is 28 × 28 pixels and counts as one visual token.',pic(grid)+'<p></p>'+box(['This photo is 336 × 224 pixels: 12 × 8 = <b class="ac">96 visual tokens</b>','Bigger photo = more squares = higher cost'])],
+[2,'5. Squares and words become numbers','A vision encoder turns each square into a vector, a list of numbers. It\'s like your embeddings, but for pictures. The numbers here are examples.',box(['square 1    → [ 0.12, -0.40,  0.88, ...]','square 2    → [ 0.09, -0.31,  0.75, ...]','...','"damaged"   → [ 0.51,  0.07, -0.22, ...]'],'code')+box(['Now pictures and words are the same kind of thing, so Claude can connect "damaged" with the squares of the bent wheel.'])],
+[2,'6. The answer is normal text','Claude writes it token by token, as always.',box(['"The front wheel is bent. Please don\'t ride the bike."'],'ok')+box(['OCR only copies letters from a picture. Claude also understands what the picture means.'])]
+]},
+{n:['You','Server','Whisper','Claude'],s:[
+[0,'1. You upload a voice message','Sound is a wave: air pressure going up and down.',wave()+box(['"My front wheel is bent. Can I get a refund?"'])],
+[1,'2. Claude\'s API can\'t hear','It accepts text and images, but not sound. So another model has to listen first.',box(['<span class="ok">✓ text</span>','<span class="ok">✓ images</span>','<span class="no">✗ audio</span>','<span class="no">✗ video</span>'])+box(['Some other companies\' models take audio directly. With Claude, we add a step.'])],
+[2,'3. Whisper listens','Whisper is a free, open-source model that runs on your Mac. It looks at very short pieces of the sound and turns each one into numbers.',wave(1)+box(['Same idea as the photo: cut it into pieces, then turn the pieces into numbers.'])],
+[2,'4. Whisper writes the words','This is called speech-to-text, or transcription.',box(['0.0 s → 2.1 s   "My front wheel is bent."','2.1 s → 4.0 s   "Can I get a refund?"'],'code')+box(['<span class="no">What gets lost:</span> an angry voice, or a noise in the background. Only the words continue.'])],
+[3,'5. Claude gets normal text','For Claude, this is the same as a typed message.',box(['{"role": "user",',' "content": "Voice message: My front wheel is bent. Can I get a refund?"}'],'code')+box(['"I\'m sorry about the wheel. Let me check the refund rules for you."'],'ok')]
+]},
+{n:['You','Server','Whisper','Claude'],s:[
+[0,'1. You upload a video','A video is many photos shown quickly, plus sound.',strip()+box(['8 seconds at 30 photos a second = <b>240 photos</b> + 1 sound track'])],
+[1,'2. Your server takes only a few photos','Sending all 240 would be slow and expensive. So we keep one every 2 seconds. Each photo is called a frame.',strip()+box(['<span class="ok">240 frames → 4 frames</span>','<span class="no">Risk: something that happens between two frames is missed</span>'])],
+[2,'3. The sound goes to Whisper','Exactly the same as the audio path.',wave(1)+box(['"Listen to this noise. Now the wheel is bent."'])],
+[1,'4. Your server puts everything in one message','Each frame gets its time, so Claude knows the order.',box(['text    "Frame at 0 s"','<span class="ac">image   ▣</span>','text    "Frame at 2 s"','<span class="ac">image   ▣</span>','text    "Frame at 4 s"','<span class="ac">image   ▣</span>','text    "Frame at 6 s"','<span class="ac">image   ▣</span>','text    "Sound: Listen to this noise..."','text    "What happened?"'],'code')],
+[3,'5. Claude connects the frames','It compares the photos in order, and reads the words.',strip()+box(['"The wheel looks fine at 2 seconds and bent at 4 seconds, so it broke between them."'],'ok')+'<p>So video = the image path + the audio path.</p>']
+]}];
+let k=0,i=0,play=true,t;
+function show(){clearTimeout(t);const c=T[k],s=c.s[i],end=i==c.s.length-1;
+R.querySelectorAll('.tabs button').forEach((b,j)=>{b.classList.toggle('on',j==k);b.setAttribute('aria-pressed',j==k)});
+$('.lane').innerHTML=c.n.map((n,j)=>`<div class="node ${j==s[0]?'on':''}">${n}</div>`).join('');
+$('.stage').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p>${s[3]}`;
+$('.n').textContent=(i+1)+' / '+c.s.length;$('[data-b]').disabled=i==0;$('[data-f]').disabled=end;
+if(end)play=false;$('[data-p]').textContent=play?'Pause':end?'Replay':'Play';
+if(play)t=setTimeout(()=>{i++;show()},9000)}
+R.querySelectorAll('.tabs button').forEach((b,j)=>b.onclick=()=>{k=j;i=0;play=true;show()});
+$('[data-b]').onclick=()=>{play=false;i--;show()};
+$('[data-f]').onclick=()=>{play=false;i++;show()};
+$('[data-p]').onclick=()=>{if(i==T[k].s.length-1){i=0;play=true}else play=!play;show()};
+show()})();
+</script>
+<style>@keyframes mmf{from{opacity:0}to{opacity:1}}</style>
+</body></html>
